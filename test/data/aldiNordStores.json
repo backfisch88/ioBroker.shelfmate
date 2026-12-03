@@ -1,0 +1,7 @@
+{
+ "props": {
+  "pageProps": {
+   "apiData": "[[\"STORE_UBERALL_LOCATIONS_GET\", {\"req\": {}, \"res\": {\"status\": \"SUCCESS\", \"response\": {\"locations\": [{\"id\": 3180455, \"identifier\": \"DE016183\", \"googlePlaceId\": \"ChIJPUOt_x5-sUcRUZPHWFHL99Y\", \"lat\": 53.692663, \"lng\": 9.654724, \"name\": \"ALDI Nord\", \"country\": \"DE\", \"city\": \"Uetersen\", \"province\": \"Schleswig-Holstein\", \"streetAndNumber\": \"Reuterstraße 115\", \"zip\": \"25436\", \"businessId\": 1312729, \"addressExtra\": null}, {\"id\": 3180463, \"identifier\": \"DE004124\", \"googlePlaceId\": \"ChIJgX8uWFbZs0cRf121jBxBLmA\", \"lat\": 53.798843, \"lng\": 9.435066, \"name\": \"ALDI Nord\", \"country\": \"DE\", \"city\": \"Glückstadt\", \"province\": \"Schleswig-Holstein\", \"streetAndNumber\": \"Wiebeke-Kruse-Straße 5-7\", \"zip\": \"25348\", \"businessId\": 1312729, \"addressExtra\": null}, {\"id\": 3180464, \"identifier\": \"DE016137\", \"googlePlaceId\": \"ChIJz1Mkv7-KrUcR9aCg3zSxAsc\", \"lat\": 53.963373, \"lng\": 10.860446, \"name\": \"ALDI Nord\", \"country\": \"DE\", \"city\": \"Lübeck\", \"province\": \"Schleswig-Holstein\", \"streetAndNumber\": \"Nordmeerstraße 100\", \"zip\": \"23570\", \"businessId\": 1312729, \"addressExtra\": null}, {\"identifier\": \"XX1\", \"zip\": \"1\", \"lat\": \"x\", \"lng\": 1}]}}}]]"
+  }
+ }
+}

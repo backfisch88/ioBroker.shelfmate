@@ -8,6 +8,11 @@ const { WebServer } = require('@iobroker/webserver');
 const { createCertificate, NAMES } = require('./lib/cert');
 const { Inventory, clean } = require('./lib/core');
 const { Shopping } = require('./lib/shopping');
+const { Offers, offerForList } = require('./lib/offers');
+const { OfferFetcher } = require('./lib/offerFetch');
+const { OfferBring } = require('./lib/offerBring');
+const { SectionCache } = require('./lib/snapshotCache');
+const { norm: offerNorm, offerParts } = require('./lib/offerNote');
 const { parseItems, checkItems } = require('./lib/pantryCheck');
 const { texts } = require('./lib/i18n');
 const {
@@ -28,9 +33,14 @@ const { scanCode, pluOf, parseUser, findPlu } = require('./lib/plu');
 const { lookupBarcode } = require('./lib/offLookup');
 const { bookLookup } = require('./lib/books');
 const { lookupOrder, SOURCES } = require('./lib/lookupOrder');
+const { findStores } = require('./lib/storeFinder');
 const codes = require('./www/scanCodes');
+const { splitOfferName } = require('./www/offerName');
 const { webLookup, nameImages, pharmacyLookup } = require('./lib/webLookup');
 const { InputReader, listDevices } = require('./lib/inputDevice');
+
+// time a scan of the reader needs until the engine sees it (lines are joined for 300 ms), added to the wait for the next scan
+const SCAN_LAG_MS = 700;
 
 const DATA_FILE = 'shelfmate.json';
 const SAVE_DELAY_MS = 500;
@@ -121,12 +131,17 @@ class Shelfmate extends utils.Adapter {
     constructor(options) {
         super({ ...options, name: 'shelfmate' });
         this.inv = new Inventory();
+        this.dataVersion = 0;
+        this.sentRevs = {};
+        this.sections = new SectionCache();
         this.dataPath = '';
         this.saveTimer = null;
         this.dirty = false;
         this.queue = Promise.resolve();
         this.seen = new Map();
         this.shopping = null;
+        this.offers = null;
+        this.fetcher = null;
         this.lastCheck = [];
         this.web = null;
         this.httpServer = null;
@@ -172,6 +187,24 @@ class Shelfmate extends utils.Adapter {
         for (const id of this.shopping.subscriptions()) {
             await this.subscribeForeignStatesAsync(id);
         }
+        // offer scripts: reading their saved offers and writing the searches, each only when switched on
+        this.fetcher = new OfferFetcher(this, () => this.offersChanged());
+        await this.fetcher.createObjects();
+        this.offers = new Offers(
+            this,
+            product => this.inv.listNameOf(product),
+            product => this.inv.bringNotesOf(product),
+            this.fetcher.sources(),
+        );
+        for (const id of this.offers.subscriptions()) {
+            await this.subscribeForeignStatesAsync(id);
+        }
+        if (this.offers.enabled()) {
+            await this.offers.refresh().catch(e => this.log.warn(`Offers: ${e.message}`));
+            this.offers.scheduleSync(() => this.inv.data.products);
+        }
+        await this.initOfferBring();
+        await this.fetcher.start();
         await this.subscribeStatesAsync('shopping.addItem');
         await this.subscribeStatesAsync('check.request');
         await this.subscribeStatesAsync('check.addMissing');
@@ -201,7 +234,10 @@ class Shelfmate extends utils.Adapter {
         this.web = new ShelfMateServer({
             wwwDir: path.join(__dirname, 'www'),
             accessKey: this.config.accessKey ? String(this.config.accessKey) : '',
-            snapshot: () => this.snapshot(),
+            snapshot: have => this.snapshotText(have),
+            image: id => SectionCache.image(id, this.inv.data.products),
+            offerImage: id => (this.offers ? this.offers.image(id) : null),
+            exportData: () => JSON.stringify({ exportedAt: new Date().toISOString(), ...this.inv.data }, null, 2),
             command: cmd => this.runCommand(cmd),
             addToList: name => this.addToList(name),
             removeFromList: names => this.removeFromList(names),
@@ -291,6 +327,13 @@ class Shelfmate extends utils.Adapter {
             ['history.last24hCount', 'Number of bookings in the last 24 hours', 'number', 'value', false],
             ['shopping.addItem', 'Add an item to the shopping list', 'string', 'text', true],
             [
+                'shopping.offerLedger',
+                'Items with offers that ShelfMate put on the Bring! list (JSON)',
+                'string',
+                'json',
+                false,
+            ],
+            [
                 'shopping.lastItem',
                 'Script mode: last item put on the list as JSON (name, quantity, unit, text)',
                 'string',
@@ -376,6 +419,7 @@ class Shelfmate extends utils.Adapter {
         try {
             const raw = await fs.promises.readFile(this.dataPath, 'utf8');
             this.inv = new Inventory(JSON.parse(raw), this.lang);
+            this.dataVersion++;
             return;
         } catch (e) {
             if (e.code !== 'ENOENT') {
@@ -383,10 +427,12 @@ class Shelfmate extends utils.Adapter {
                 await fs.promises.copyFile(this.dataPath, `${this.dataPath}.damaged`).catch(() => {});
             }
             this.inv = new Inventory(undefined, this.lang);
+            this.dataVersion++;
         }
     }
 
     scheduleSave() {
+        this.dataVersion++;
         this.dirty = true;
         if (!this.saveTimer) {
             this.saveTimer = this.setTimeout(() => {
@@ -407,7 +453,30 @@ class Shelfmate extends utils.Adapter {
         await fs.promises.rename(tmp, this.dataPath);
     }
 
-    async snapshot() {
+    /**
+     * Data for the app as JSON text. Only the sections that differ from the revisions the app sent are included.
+     *
+     * @param {Record<string, string>} [have] revisions the app has
+     * @param {boolean} [remember] true for a message to all apps: remember what was sent
+     * @returns {Promise<string>} JSON text
+     */
+    async snapshotText(have, remember = false) {
+        const small = await this.snapshotSmall();
+        this.sections.refresh(this.inv.data, this.dataVersion);
+        const extra = Object.entries(small).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);
+        const sent = this.sections.parts(remember ? this.sentRevs : have, extra);
+        if (remember) {
+            this.sentRevs = this.sections.revs();
+        }
+        return sent.text;
+    }
+
+    /**
+     * Everything the app needs besides the stored data.
+     *
+     * @returns {Promise<object>} state of the shopping list, offers and settings
+     */
+    async snapshotSmall() {
         await this.ownDb?.refresh();
         let bring = [];
         try {
@@ -416,12 +485,13 @@ class Shelfmate extends utils.Adapter {
             this.log.debug(`Shopping list unavailable: ${e.message}`);
         }
         return {
-            ...this.inv.data,
             ready: true,
             bring,
+            offers: this.offers ? this.offers.snapshot(this.inv.data.products) : null,
             shopping: !!this.shopping && this.shopping.mode !== 'off',
             config: {
                 ...this.bestBeforeConfig(),
+                shopping: !!this.shopping && this.shopping.mode !== 'off',
                 lang: this.lang || 'en',
                 labelButtons: this.labelButtons(),
                 autoShelfLife: this.autoShelfMode() !== 'off',
@@ -432,6 +502,9 @@ class Shelfmate extends utils.Adapter {
                 inventoryDays: this.inventoryDays(),
                 listByGroup: this.config.listByGroup !== false,
                 webLookup: this.config.webLookup !== false,
+                // the search field is there when the offers are read (built-in shops or saved offers) or the rules are written
+                offerSearch: !!this.offers && (this.offers.targets.length > 0 || this.offers.previewSources.length > 0),
+                offerPreview: !!this.offers && this.offers.previewSources.length > 0,
                 ownDbMode: this.ownDb ? this.ownDb.mode : 'off',
                 lookupOrder: lookupOrder(this.config.lookupOrder),
             },
@@ -696,6 +769,53 @@ class Shelfmate extends utils.Adapter {
         if (cmd && cmd.action === 'pharmacyLookup') {
             return this.findPharmacy(cmd);
         }
+        if (cmd && cmd.action === 'offerPreview') {
+            // only reads saved offers and changes no data: it does not wait for the bookings
+            const id = clean(cmd.id, 100);
+            if (!this.offers || !this.offers.previewSources.length) {
+                return { id, ok: false, error: 'Preview is switched off' };
+            }
+            return this.offers.preview(cmd).then(
+                r => ({ id, ...r }),
+                e => ({ id, ok: false, error: e.message }),
+            );
+        }
+        if (cmd && cmd.action === 'offerBrowse') {
+            // all offers of all shops for the list "All offers": only reads, changes no data
+            const id = clean(cmd.id, 100);
+            if (!this.offers || !this.offers.previewSources.length) {
+                return { id, ok: false, error: 'Saved offers are switched off' };
+            }
+            return this.offers.list(this.inv.data.products).then(
+                r => ({ id, ok: true, ...r }),
+                e => ({ id, ok: false, error: e.message }),
+            );
+        }
+        if (cmd && cmd.action === 'linkOffer') {
+            // links an offer to a product: the words of the offer name become (another) search of the product
+            const id = clean(cmd.id, 100);
+            const product = this.inv.data.products[clean(cmd.productId, 100)];
+            if (!this.offers || !product) {
+                return { id, ok: false, error: 'Product not found' };
+            }
+            const s = this.offers.suggest(cmd.offer, product.offerRule && product.offerRule.q);
+            if (!s.q) {
+                return { id, ok: false, error: 'No search text can be made from this offer' };
+            }
+            const run = this.queue.then(() =>
+                this.execute({ id, action: 'setOfferRule', productId: product.id, q: s.result }),
+            );
+            this.queue = run.catch(() => {});
+            return run.then(r => ({ ...r, q: s.q, search: s.result }));
+        }
+        if (cmd && cmd.action === 'listOffer') {
+            // puts an offer of the list "All offers" on the shopping list with shop and price
+            return this.listOffer(cmd);
+        }
+        if (cmd && cmd.action === 'listProduct') {
+            // puts a product on the shopping list with name, note and offers; the stock does not change
+            return this.listProduct(cmd);
+        }
         if (cmd && cmd.action === 'webLookup') {
             // a search on the web takes seconds and changes no data: it does not wait for the bookings
             return this.findOnWeb(cmd);
@@ -750,7 +870,7 @@ class Shelfmate extends utils.Adapter {
         if (id && this.seen.has(id)) {
             return this.seen.get(id);
         }
-        const before = JSON.stringify(this.inv.data);
+        const before = SectionCache.checkpoint(this.inv.data);
         if (cmd && (cmd.action === 'importData' || cmd.action === 'resetData')) {
             await this.saveNow().catch(() => {});
             await fs.promises.copyFile(this.dataPath, `${this.dataPath}.bak`).catch(() => {});
@@ -763,6 +883,9 @@ class Shelfmate extends utils.Adapter {
             const r = this.inv.handle(cmd);
             this.logBooking(cmd, r, isNew);
             this.scheduleSave();
+            if (Array.isArray(r.changed) && r.changed.includes('products')) {
+                this.offers?.scheduleSync(() => this.inv.data.products);
+            }
             result = {
                 id,
                 ok: true,
@@ -777,7 +900,8 @@ class Shelfmate extends utils.Adapter {
                 this.log.warn(`Post-processing failed: ${e.message}`),
             );
         } catch (e) {
-            this.inv = new Inventory(JSON.parse(before), this.lang);
+            this.inv = new Inventory(SectionCache.restore(before), this.lang);
+            this.dataVersion++;
             result = { id, ok: false, error: e.message || String(e) };
             this.log.debug(`${clean(cmd && cmd.action, 40) || 'command'}: ${result.error}`);
         }
@@ -823,7 +947,7 @@ class Shelfmate extends utils.Adapter {
                 this.log.warn(`Could not remove "${restock}" from the shopping list: ${e.message}`);
             }
         }
-        this.web?.broadcast('data', await this.snapshot());
+        this.web?.broadcastText('data', await this.snapshotText(undefined, true));
         await this.updateStats();
     }
 
@@ -879,10 +1003,185 @@ class Shelfmate extends utils.Adapter {
             return { ok: false, error: 'Not ready' };
         }
         try {
+            if (!String(name).includes(',')) {
+                const r = await this.putWithOffers(String(name), []);
+                if (r) {
+                    return r;
+                }
+            }
             return await this.shopping.add(name);
         } catch (e) {
             this.log.warn(`Shopping list: ${e.message}`);
             return { ok: false, error: e.message };
+        }
+    }
+
+    /**
+     * The app puts a product on the list: name of the group or the Bring name, its notes and its offers.
+     *
+     * @param {{ productId?: string }} cmd command
+     * @returns {Promise<{ ok: boolean, name?: string, offers?: boolean, error?: string }>} result
+     */
+    async listProduct(cmd) {
+        const id = clean(cmd && cmd.id, 100);
+        const p = this.inv.data.products[clean(cmd && cmd.productId, 100)];
+        if (!p || !this.shopping) {
+            return { id, ok: false, error: 'Product not found' };
+        }
+        const name = this.inv.listNameOf(p);
+        const notes = this.inv.bringNotesOf(p);
+        try {
+            const r = await this.putWithOffers(name, notes);
+            if (r) {
+                return { id, ...r, name };
+            }
+            const out = await this.shopping.add([name, ...notes].join(', '));
+            return { id, ...out, name, offers: false };
+        } catch (e) {
+            this.log.warn(`Shopping list: ${e.message}`);
+            return { id, ok: false, error: e.message };
+        }
+    }
+
+    /**
+     * The app puts an offer on the list: the name of the offer, shop and price in the note, marked as an offer.
+     *
+     * @param {{ id?: string, offer?: object }} cmd command
+     * @returns {Promise<{ ok: boolean, name?: string, offers?: boolean, error?: string }>} result
+     */
+    async listOffer(cmd) {
+        const id = clean(cmd && cmd.id, 100);
+        const offer = offerForList(cmd && cmd.offer);
+        if (!offer || !this.shopping) {
+            return { id, ok: false, error: 'Offer not found' };
+        }
+        // "K-PURLAND Hähnchen »Pollo Fino«": the name goes on the list, brand and label into the note
+        const split = splitOfferName(offer.product, offer.brand);
+        const oneLine = t =>
+            String(t)
+                .replace(/[,;\n]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        const name = oneLine(split.name).slice(0, 80);
+        const personal = split.note ? [oneLine(split.note).slice(0, 60)] : [];
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+        try {
+            if (this.offerBring && (await this.offerBring.supported())) {
+                const r = await this.offerBring.put({ name, personal, offers: [offer], today: day });
+                return r.ok ? { id, ok: true, name, offers: true } : { id, ok: false, error: r.error };
+            }
+            const parts = offerParts([offer], day, true);
+            // the list takes a comma as the end of a note: 1,29 becomes 1.29
+            const notes = [...parts.current, ...parts.lead].map(t => t.replace(/(\d),(\d)/g, '$1.$2'));
+            const out = await this.shopping.add([name, ...personal, ...notes].join(', '));
+            return { id, ...out, name, offers: false };
+        } catch (e) {
+            this.log.warn(`Shopping list: ${e.message}`);
+            return { id, ok: false, error: e.message };
+        }
+    }
+
+    /**
+     * Writes an item with the offers of its products when it has offers and the Bring! adapter can take them.
+     *
+     * @param {string} name list name
+     * @param {string[]} notes notes of the product that was tapped
+     * @returns {Promise<{ ok: boolean, offers?: boolean, error?: string } | null>} result, null when the normal way is to be used
+     */
+    async putWithOffers(name, notes) {
+        if (!this.offerBring || !(await this.offerBring.supported())) {
+            return null;
+        }
+        const snap = this.offers.snapshot(this.inv.data.products);
+        const d = snap && this.describeList(snap)(name);
+        if (!d || !d.offers.length) {
+            return null;
+        }
+        const r = await this.offerBring.put({
+            name,
+            personal: [...notes, ...d.personal],
+            offers: d.offers,
+            today: snap.today,
+        });
+        return r.ok ? { ok: true, offers: true } : { ok: false, error: r.error };
+    }
+
+    /**
+     * @param {{ byProduct: Record<string, { offers: object[] }> }} snap offers by product
+     * @returns {(name: string) => { personal: string[], offers: object[] } | null} the offers and notes of the products of a list item
+     */
+    describeList(snap) {
+        return name => {
+            const key = offerNorm(name);
+            const mine = Object.values(this.inv.data.products).filter(p => offerNorm(this.inv.listNameOf(p)) === key);
+            const withOffers = mine.filter(p => snap.byProduct[p.id] && snap.byProduct[p.id].offers.length);
+            return {
+                personal: withOffers.flatMap(p => this.inv.bringNotesOf(p)),
+                offers: withOffers.flatMap(p => snap.byProduct[p.id].offers),
+            };
+        };
+    }
+
+    /**
+     * Sets up the offers on the Bring! list: only with a Bring! list and saved offers.
+     */
+    async initOfferBring() {
+        this.offerBring = null;
+        const sh = this.shopping;
+        if (!sh || !sh.listBase || !this.offers || !this.offers.previewSources.length) {
+            return;
+        }
+        let ledger = {};
+        try {
+            const s = await this.getStateAsync('shopping.offerLedger');
+            const v = s && s.val ? JSON.parse(String(s.val)) : {};
+            ledger = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+        } catch {
+            ledger = {};
+        }
+        this.offerBring = new OfferBring({
+            base: sh.listBase,
+            io: {
+                getState: id => this.getForeignStateAsync(id),
+                exists: async id => !!(await this.getForeignObjectAsync(id)),
+                setState: (id, val) => this.setForeignStateAsync(id, { val, ack: false }).then(() => undefined),
+                sleep: ms => sh.sleep(ms),
+            },
+            log: (level, msg) => this.log[level](msg),
+            ledger,
+            saveLedger: () => this.setState('shopping.offerLedger', JSON.stringify(ledger), true).then(() => undefined),
+            images: this.config.offersBringImages !== false,
+            imageDir: String(this.config.offersImageDir || '').trim() || '/home/pi/Rewe/bring-images',
+            idle: () => (sh.special ? sh.special.idle() : Promise.resolve()),
+        });
+        // offers change during the day: bring the notes of the items on the list up to date
+        this.setInterval(() => this.refreshListOffers(), 3600000);
+        this.setTimeout(() => this.refreshListOffers(), 60000);
+    }
+
+    /**
+     * Brings the notes of items with offers that are on the Bring! list up to date.
+     */
+    async refreshListOffers() {
+        if (!this.offerBring || this.closing) {
+            return;
+        }
+        try {
+            if (!(await this.offerBring.supported())) {
+                return;
+            }
+            const snap = this.offers.snapshot(this.inv.data.products);
+            if (!snap) {
+                return;
+            }
+            const r = await this.offerBring.refresh(this.describeList(snap), snap.today);
+            if (r.updated.length) {
+                this.log.info(`Bring: offers updated for ${r.updated.join(', ')}`);
+            }
+        } catch (e) {
+            this.log.warn(`Bring: offers could not be updated: ${e.message}`);
         }
     }
 
@@ -894,7 +1193,11 @@ class Shelfmate extends utils.Adapter {
             return { ok: false, error: 'Not ready' };
         }
         try {
-            return await this.shopping.removeNow(names);
+            const r = await this.shopping.removeNow(names);
+            for (const n of names) {
+                await this.offerBring?.forget(n);
+            }
+            return r;
         } catch (e) {
             this.log.warn(`Shopping list: ${e.message}`);
             return { ok: false, error: e.message };
@@ -1056,6 +1359,11 @@ class Shelfmate extends utils.Adapter {
             }
             return;
         }
+        if (this.offers && this.offers.isOfferState(id)) {
+            this.offersChanged();
+        } else if (this.offers && this.offers.isRuleState(id)) {
+            this.offers.scheduleSync(() => this.inv.data.products);
+        }
         if (this.shopping && id === this.shopping.contentId && state.ack) {
             try {
                 this.web?.broadcast('bring', await this.shopping.content());
@@ -1063,6 +1371,19 @@ class Shelfmate extends utils.Adapter {
                 this.log.debug(`Shopping list update failed: ${e.message}`);
             }
         }
+    }
+
+    /**
+     * New saved offers: read them, show them in the app and bring the Bring! list up to date.
+     */
+    offersChanged() {
+        if (!this.offers || this.closing) {
+            return;
+        }
+        this.offers.scheduleRefresh(() => {
+            this.web?.broadcast('offers', this.offers.snapshot(this.inv.data.products));
+            this.refreshListOffers().catch(() => {});
+        });
     }
 
     /**
@@ -1083,8 +1404,9 @@ class Shelfmate extends utils.Adapter {
 
     /**
      * @param {string} code scanned code
+     * @param {number} [at] time of the scan in ms (reading and joining the lines takes a moment)
      */
-    async handleScan(code) {
+    async handleScan(code, at = Date.now()) {
         const text = code.trim().slice(0, 400);
         if (!text) {
             return;
@@ -1106,7 +1428,7 @@ class Shelfmate extends utils.Adapter {
             this.scanEngine.isNewBarcode(scanned) || this.scanEngine.isNewPlu(scanned)
                 ? await this.createScannedProduct(scanned)
                 : null;
-        const r = this.scanEngine.handle(scanned);
+        const r = this.scanEngine.handle(scanned, at);
         this.scanEngine.dateHint = '';
         if (made) {
             r.text = this.scanEngine.say(made.incomplete ? 'createdIncomplete' : 'created', made.name) + r.text;
@@ -1252,14 +1574,20 @@ class Shelfmate extends utils.Adapter {
                     return;
                 }
                 // a QR code with several lines (group + name) arrives as separate scans a split second apart: join them
+                if (!this.lineBuf) {
+                    // the time of the scan itself counts for the repeated-scan window, not the time it has been processed
+                    this.lineAt = Date.now();
+                }
                 this.lineBuf = this.lineBuf ? `${this.lineBuf}\n${text}` : text;
                 this.clearTimeout(this.lineTimer);
                 this.lineTimer = this.setTimeout(() => {
                     const joined = this.lineBuf;
+                    const at = this.lineAt || Date.now();
                     this.lineBuf = '';
+                    this.lineAt = 0;
                     // one scan after the other, a lookup of a new barcode must not overtake the next scan
                     this.scanChain = (this.scanChain || Promise.resolve())
-                        .then(() => this.handleScan(joined))
+                        .then(() => this.handleScan(joined, at))
                         .catch(e => this.log.warn(`Scan failed: ${e.message}`));
                 }, 300);
             },
@@ -1281,7 +1609,8 @@ class Shelfmate extends utils.Adapter {
                     await this.publishScan(r);
                 }
             },
-            Math.max(0, at - Date.now()) + 50,
+            // the next scan needs a moment to be read and joined before the engine sees it: wait for it
+            Math.max(0, at - Date.now()) + 50 + SCAN_LAG_MS,
         );
     }
 
@@ -1367,6 +1696,22 @@ class Shelfmate extends utils.Adapter {
                 this.log.warn(`Could not read the certificate collections: ${e.message}`);
             }
             this.sendTo(obj.from, obj.command, collections, obj.callback);
+            return;
+        }
+        if (obj && obj.command === 'findStores' && obj.callback) {
+            const msg = obj.message || {};
+            let list = [];
+            try {
+                list = await findStores(String(msg.chain || ''), String(msg.zip || ''), {
+                    lang: this.lang,
+                    emptyEntry: true,
+                    keep: msg.keep,
+                    skip: [msg.skip1, msg.skip2],
+                });
+            } catch (e) {
+                this.log.warn(`Store search for ${String(msg.chain).slice(0, 20)} failed: ${e.message}`);
+            }
+            this.sendTo(obj.from, obj.command, list, obj.callback);
             return;
         }
         if (obj && obj.command === 'getLocations' && obj.callback) {
@@ -1521,6 +1866,8 @@ class Shelfmate extends utils.Adapter {
         try {
             this.closing = true;
             this.shopping?.stop();
+            this.offers?.stop();
+            this.fetcher?.stop();
             this.reader?.stop();
             if (this.notifyTimer) {
                 this.clearTimeout(this.notifyTimer);

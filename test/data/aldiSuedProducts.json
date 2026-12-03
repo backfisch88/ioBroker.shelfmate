@@ -1,0 +1,184 @@
+[
+ {
+  "sku": "000000000745569004",
+  "name": "Poncho-Decke, Damen und Herren, Off White",
+  "brandName": "CRANE",
+  "urlSlugText": "crane-poncho-decke-damen-und-herren-off-white",
+  "urlSlugTextAlternatives": [],
+  "ageRestriction": null,
+  "alcohol": null,
+  "discontinued": false,
+  "discontinuedNote": null,
+  "notForSale": true,
+  "notForSaleReason": null,
+  "quantityMin": 1,
+  "quantityMax": 99,
+  "quantityInterval": 1,
+  "quantityDefault": 1,
+  "quantityUnit": "ea",
+  "weightType": "0",
+  "sellingSize": null,
+  "energyClass": null,
+  "onSaleDateDisplay": "Verfügbar ab 23.11.2026",
+  "onSaleDate": "2026-11-23",
+  "isAbstract": false,
+  "abstractSku": "000000000000745569",
+  "isDropship": false,
+  "sellingUnitDisplay": null,
+  "contentUnit": null,
+  "price": {
+   "amount": 999,
+   "amountRelevant": 999,
+   "amountRelevantDisplay": "9,99 €",
+   "bottleDeposit": 0,
+   "bottleDepositDisplay": "0,00 €",
+   "comparison": null,
+   "comparisonDisplay": null,
+   "currencyCode": "EUR",
+   "currencySymbol": "€",
+   "perUnit": null,
+   "perUnitDisplay": null,
+   "wasPriceDisplay": null,
+   "additionalInfo": null,
+   "savingsDisplay": null,
+   "bottleDepositType": null,
+   "feeText": null
+  },
+  "countryExtensions": null,
+  "categories": [
+   {
+    "id": "1588161426582153",
+    "name": "Kleidung",
+    "urlSlugText": "kleidung"
+   }
+  ],
+  "assets": [
+   {
+    "url": "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/{width}/9380a71d-07e8-41d3-b44a-e04b023eb8a9/{slug}",
+    "maxWidth": 1500,
+    "maxHeight": 1500,
+    "mimeType": "image/*",
+    "assetType": "FR01",
+    "alt": null,
+    "displayName": null
+   }
+  ],
+  "badges": [
+   {
+    "position": "4",
+    "items": [
+     {
+      "url": null,
+      "alt": null,
+      "displayText": "Aktion",
+      "color": "red",
+      "mimeType": "text/plain"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "sku": "000000000000754670",
+  "name": "Schweineribs vorgegart Honig-BBQ-Marinade 750 g",
+  "brandName": "BBQ",
+  "urlSlugText": "bbq-schweineribs-vorgegart-honig-bbq-marinade-750-g",
+  "urlSlugTextAlternatives": [],
+  "ageRestriction": null,
+  "alcohol": null,
+  "discontinued": false,
+  "discontinuedNote": null,
+  "notForSale": true,
+  "notForSaleReason": null,
+  "quantityMin": 1,
+  "quantityMax": 99,
+  "quantityInterval": 1,
+  "quantityDefault": 1,
+  "quantityUnit": "kg",
+  "weightType": "1",
+  "sellingSize": "circa 0,75 kg/Stück",
+  "energyClass": null,
+  "onSaleDateDisplay": "Verfügbar ab 27.11.2026",
+  "onSaleDate": "2026-11-27",
+  "isAbstract": false,
+  "abstractSku": "000000000000754670A",
+  "isDropship": false,
+  "sellingUnitDisplay": null,
+  "contentUnit": "kg",
+  "price": {
+   "amount": 899,
+   "amountRelevant": 674,
+   "amountRelevantDisplay": "6,74 €",
+   "bottleDeposit": 0,
+   "bottleDepositDisplay": "0,00 €",
+   "comparison": 899,
+   "comparisonDisplay": "8,99 €/1 kg",
+   "currencyCode": "EUR",
+   "currencySymbol": "€",
+   "perUnit": null,
+   "perUnitDisplay": null,
+   "wasPriceDisplay": null,
+   "additionalInfo": null,
+   "savingsDisplay": null,
+   "bottleDepositType": null,
+   "feeText": null
+  },
+  "countryExtensions": null,
+  "categories": [
+   {
+    "id": "1588161425467052",
+    "name": "Fleisch & Fisch",
+    "urlSlugText": "fleisch-fisch"
+   },
+   {
+    "id": "1588161425467066",
+    "name": "Schweinefleisch",
+    "urlSlugText": "fleisch-fisch/schweinefleisch"
+   }
+  ],
+  "assets": [
+   {
+    "url": "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/{width}/3f3725b5-c452-4290-bab5-2d09fe66c907/{slug}",
+    "maxWidth": 1500,
+    "maxHeight": 1500,
+    "mimeType": "image/*",
+    "assetType": "FR01",
+    "alt": null,
+    "displayName": null
+   }
+  ],
+  "badges": [
+   {
+    "position": "4",
+    "items": [
+     {
+      "url": null,
+      "alt": null,
+      "displayText": "Kühlung",
+      "color": "cyan",
+      "mimeType": "text/plain"
+     },
+     {
+      "url": null,
+      "alt": null,
+      "displayText": "Aktion",
+      "color": "red",
+      "mimeType": "text/plain"
+     }
+    ]
+   },
+   {
+    "position": "9",
+    "items": [
+     {
+      "url": "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/STATIC_DE_EU_HALTUNGSFORM_3",
+      "alt": "Haltungsform 3",
+      "displayText": null,
+      "color": null,
+      "mimeType": "image/*"
+     }
+    ]
+   }
+  ]
+ }
+]

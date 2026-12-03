@@ -13,6 +13,7 @@
   var ID_RESPONSE = ROOT + '.api.responseJson';
   var ID_READY = ROOT + '.status.ready';
   var ID_SHOP = 'shelfmate.shopping';
+  var ID_OFFERS = 'shelfmate.offers';
   var ID_SHOP_ADD = 'shelfmate.shopping.addItem';
   var ID_SHOP_REMOVE = 'shelfmate.shopping.removeItem';
   var STALE_MS = 40000;
@@ -58,23 +59,61 @@
       var args = Array.prototype.slice.call(arguments, 1);
       (handlers[name] || []).slice().forEach(function (fn) { try { fn.apply(null, args); } catch (e) { console.error(e); } });
     }
+    // The data is kept as text per section. The server only sends the sections that changed (revision per section).
+    var strs = {};
+    var revs = {};
+    var small = { ready: false, shopping: false, bring: [], offers: null };
+    var offersStr = 'null';
+    function fixImages(products) {
+      var key = getKey();
+      if (!key || !products) return products;
+      Object.keys(products).forEach(function (id) {
+        var p = products[id];
+        if (p && typeof p.image === 'string' && p.image.indexOf('/api/img/') === 0) p.image += '&key=' + encodeURIComponent(key);
+      });
+      return products;
+    }
+    /** Takes over what the server sent, returns the sections that came with it. */
+    function applyParts(s) {
+      var changed = [];
+      Object.keys(IDS).forEach(function (k) {
+        if (!(k in s)) return;
+        strs[k] = JSON.stringify(k === 'products' ? fixImages(s[k]) : s[k]);
+        if (s.rev && s.rev[k]) revs[k] = s.rev[k];
+        changed.push(k);
+      });
+      ['ready', 'shopping', 'bring'].forEach(function (k) { if (k in s) small[k] = s[k]; });
+      if ('offers' in s) { small.offers = s.offers; offersStr = JSON.stringify(s.offers || null); }
+      return changed;
+    }
     function snap(force) {
       if (!force && snapP && Date.now() - snapAt < 400) return snapP;
       snapAt = Date.now();
-      snapP = api('/api/snapshot').catch(function (e) { snapP = null; throw e; });
+      snapP = api('/api/snapshot?have=' + encodeURIComponent(JSON.stringify(revs))).then(function (s) { applyParts(s); return true; }).catch(function (e) { snapP = null; throw e; });
       return snapP;
     }
-    function stateOf(snapshot, id) {
+    function stateOf(_snapshot, id) {
       var k = Object.keys(IDS).filter(function (x) { return IDS[x] === id; })[0];
-      if (k) return { val: JSON.stringify(snapshot[k]), ack: true, ts: Date.now() };
-      if (id === ID_READY) return { val: !!snapshot.ready, ack: true, ts: Date.now() };
+      if (k) return { val: strs[k], ack: true, ts: Date.now() };
+      if (id === ID_READY) return { val: !!small.ready, ack: true, ts: Date.now() };
       if (id === ID_RESPONSE) return lastResponse;
-      if (id === ID_SHOP) return { val: snapshot.shopping ? JSON.stringify(snapshot.bring || []) : null, ack: true, ts: Date.now() };
+      if (id === ID_SHOP) return { val: small.shopping ? JSON.stringify(small.bring || []) : null, ack: true, ts: Date.now() };
+      if (id === ID_OFFERS) return { val: offersStr, ack: true, ts: Date.now() };
       return null;
     }
     function pushSnapshot(s) {
-      Object.keys(IDS).forEach(function (k) { emitLocal('stateChange', IDS[k], { val: JSON.stringify(s[k]), ack: true }); });
-      if (s.shopping) emitLocal('stateChange', ID_SHOP, { val: JSON.stringify(s.bring || []), ack: true });
+      var before = revs;
+      var stale = !!s.rev && Object.keys(s.rev).some(function (k) { return !(k in s) && before[k] !== s.rev[k]; });
+      applyParts(s).forEach(function (k) { emitLocal('stateChange', IDS[k], { val: strs[k], ack: true }); });
+      if (small.shopping) emitLocal('stateChange', ID_SHOP, { val: JSON.stringify(small.bring || []), ack: true });
+      emitLocal('stateChange', ID_OFFERS, { val: offersStr, ack: true });
+      // a message got lost (connection was interrupted): fetch what is missing
+      if (stale) {
+        var known = Object.keys(strs).join();
+        snap(true).then(function () {
+          Object.keys(IDS).forEach(function (k) { if (strs[k] !== undefined && known.indexOf(k) >= 0) emitLocal('stateChange', IDS[k], { val: strs[k], ack: true }); });
+        }).catch(function () {});
+      }
     }
     function open() {
       if (es) return;
@@ -89,6 +128,7 @@
         };
         es.addEventListener('ping', function () { lastMsg = Date.now(); });
         es.addEventListener('data', function (ev) { lastMsg = Date.now(); snapP = null; try { pushSnapshot(JSON.parse(ev.data)); } catch (e) { console.warn(e); } });
+        es.addEventListener('offers', function (ev) { lastMsg = Date.now(); snapP = null; try { emitLocal('stateChange', ID_OFFERS, { val: ev.data, ack: true }); } catch (e) { console.warn(e); } });
         es.addEventListener('bring', function (ev) { lastMsg = Date.now(); snapP = null; try { emitLocal('stateChange', ID_SHOP, { val: ev.data, ack: true }); } catch (e) { console.warn(e); } });
       }).catch(function (e) {
         emitLocal('connect_error', e);
@@ -160,5 +200,6 @@
 
   function io() { return new Socket(); }
   io.connect = io;
+  io.api = api;
   window.io = io;
 })();

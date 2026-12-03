@@ -1,0 +1,40 @@
+Alle Angebote|All offers|Все предложения|Todas as ofertas|Alle aanbiedingen|Toutes les offres|Tutte le offerte|Todas las ofertas|Wszystkie oferty|Усі пропозиції|全部优惠
+Angebot koppeln|Link offer|Привязать предложение|Associar oferta|Aanbieding koppelen|Associer l'offre|Collega offerta|Vincular oferta|Powiąż ofertę|Прив'язати пропозицію|关联优惠
+Tippe auf ein Produkt: Der Suchtext aus dem Angebot wird dort eingetragen.|Tap a product: the search text from the offer is entered there.|Нажмите на продукт: поисковый текст из предложения будет добавлен к нему.|Toque num produto: o texto de pesquisa da oferta é introduzido nele.|Tik op een product: de zoektekst van de aanbieding wordt daar ingevuld.|Touchez un produit : le texte de recherche de l'offre y est inscrit.|Tocca un prodotto: il testo di ricerca dell'offerta viene inserito lì.|Toca un producto: el texto de búsqueda de la oferta se añade allí.|Dotknij produktu: tekst wyszukiwania z oferty zostanie tam wpisany.|Натисніть на продукт: пошуковий текст із пропозиції буде додано до нього.|点按一个产品：优惠中的搜索文字会自动填入该产品。
+Produkt suchen|Search product|Найти продукт|Procurar produto|Product zoeken|Rechercher un produit|Cerca prodotto|Buscar producto|Szukaj produktu|Шукати продукт|搜索产品
+Angebote suchen|Search offers|Искать предложения|Procurar ofertas|Aanbiedingen zoeken|Rechercher des offres|Cerca offerte|Buscar ofertas|Szukaj ofert|Шукати пропозиції|搜索优惠
+Alle Märkte|All stores|Все магазины|Todas as lojas|Alle winkels|Tous les magasins|Tutti i negozi|Todas las tiendas|Wszystkie sklepy|Усі магазини|全部商店
+Alle Rubriken|All categories|Все категории|Todas as categorias|Alle categorieën|Toutes les catégories|Tutte le categorie|Todas las categorías|Wszystkie kategorie|Усі категорії|全部类别
+Rubriken|Categories|Категории|Categorias|Rubrieken|Rubriques|Categorie|Categorías|Kategorie|Категорії|分类
+Gilt jetzt|Valid now|Действует сейчас|Válido agora|Nu geldig|Valable maintenant|Valido ora|Válido ahora|Obowiązuje teraz|Діє зараз|当前有效
+Startet später|Starts later|Начнётся позже|Começa mais tarde|Start later|Commence plus tard|Inizia più tardi|Empieza más tarde|Zaczyna się później|Почнеться пізніше|稍后开始
+Koppeln|Link|Привязать|Associar|Koppelen|Associer|Collega|Vincular|Powiąż|Прив'язати|关联
+Gekoppelt mit {1}|Linked to {1}|Привязано к {1}|Associado a {1}|Gekoppeld aan {1}|Associé à {1}|Collegato a {1}|Vinculado a {1}|Powiązano z {1}|Прив'язано до {1}|已关联到 {1}
+Keine Angebote gefunden|No offers found|Предложения не найдены|Nenhuma oferta encontrada|Geen aanbiedingen gevonden|Aucune offre trouvée|Nessuna offerta trovata|No se encontraron ofertas|Nie znaleziono ofert|Пропозицій не знайдено|未找到优惠
+{1} weitere anzeigen|Show {1} more|Показать ещё {1}|Mostrar mais {1}|{1} meer tonen|Afficher {1} de plus|Mostra altre {1}|Mostrar {1} más|Pokaż jeszcze {1}|Показати ще {1}|再显示 {1} 条
+Erneut laden|Reload|Загрузить снова|Recarregar|Opnieuw laden|Recharger|Ricarica|Recargar|Załaduj ponownie|Завантажити знову|重新加载
+Angebote werden geladen …|Loading offers …|Загрузка предложений …|A carregar ofertas …|Aanbiedingen laden …|Chargement des offres …|Caricamento offerte …|Cargando ofertas …|Ładowanie ofert …|Завантаження пропозицій …|正在加载优惠 …
+Suchtext eingetragen|Search text entered|Поисковый текст добавлен|Texto de pesquisa introduzido|Zoektekst ingevuld|Texte de recherche enregistré|Testo di ricerca inserito|Texto de búsqueda añadido|Wpisano tekst wyszukiwania|Пошуковий текст додано|已填入搜索文字
+Angebotssuche|Offer search|Поиск предложений|Pesquisa de ofertas|Zoeken naar aanbiedingen|Recherche d'offres|Ricerca offerte|Búsqueda de ofertas|Wyszukiwanie ofert|Пошук пропозицій|优惠搜索
+{1} weitere – Suche eingrenzen|{1} more – narrow the search|ещё {1} – уточните поиск|mais {1} – restrinja a pesquisa|nog {1} – verfijn de zoekopdracht|{1} de plus – affinez la recherche|altri {1} – restringi la ricerca|{1} más – acota la búsqueda|jeszcze {1} – zawęź wyszukiwanie|ще {1} – уточніть пошук|还有 {1} 条 – 请缩小搜索范围
+Kein Produkt gefunden|No product found|Продукт не найден|Nenhum produto encontrado|Geen product gevonden|Aucun produit trouvé|Nessun prodotto trovato|No se encontró ningún producto|Nie znaleziono produktu|Продукт не знайдено|未找到产品
+Obst & Gemüse|Fruit & vegetables|Фрукты и овощи|Fruta e legumes|Groente & fruit|Fruits et légumes|Frutta e verdura|Frutas y verduras|Owoce i warzywa|Фрукти та овочі|水果和蔬菜
+Fleisch, Wurst & Fisch|Meat, sausage & fish|Мясо, колбасы и рыба|Carne, enchidos e peixe|Vlees, worst & vis|Viande, charcuterie et poisson|Carne, salumi e pesce|Carne, embutidos y pescado|Mięso, wędliny i ryby|М'ясо, ковбаси та риба|肉类、香肠和鱼
+Milch, Käse & Eier|Milk, cheese & eggs|Молоко, сыр и яйца|Leite, queijo e ovos|Melk, kaas & eieren|Lait, fromage et œufs|Latte, formaggi e uova|Leche, queso y huevos|Mleko, ser i jajka|Молоко, сир і яйця|牛奶、奶酪和鸡蛋
+Brot & Backwaren|Bread & bakery|Хлеб и выпечка|Pão e pastelaria|Brood & banket|Pain et viennoiserie|Pane e prodotti da forno|Pan y panadería|Chleb i wypieki|Хліб та випічка|面包和烘焙
+Tiefkühl|Frozen|Замороженное|Congelados|Diepvries|Surgelés|Surgelati|Congelados|Mrożonki|Заморожене|冷冻食品
+Getränke|Drinks|Напитки|Bebidas|Dranken|Boissons|Bevande|Bebidas|Napoje|Напої|饮料
+Kaffee, Süßes & Snacks|Coffee, sweets & snacks|Кофе, сладости и снеки|Café, doces e snacks|Koffie, snoep & snacks|Café, douceurs et snacks|Caffè, dolci e snack|Café, dulces y snacks|Kawa, słodycze i przekąski|Кава, солодощі та снеки|咖啡、甜食和零食
+Vorrat & Feinkost|Pantry & delicatessen|Бакалея и деликатесы|Despensa e charcutaria fina|Voorraad & delicatessen|Épicerie et traiteur|Dispensa e gastronomia|Despensa y delicatessen|Spiżarnia i delikatesy|Бакалія та делікатеси|储备食品和熟食
+Drogerie & Tiere|Drugstore & pets|Дрогерия и животные|Drogaria e animais|Drogisterij & dieren|Droguerie et animaux|Drogheria e animali|Droguería y mascotas|Drogeria i zwierzęta|Дрогері та тварини|日化用品和宠物
+Haushalt, Technik & Freizeit|Household, tech & leisure|Дом, техника и досуг|Casa, tecnologia e lazer|Huishouden, techniek & vrije tijd|Maison, technique et loisirs|Casa, tecnologia e tempo libero|Hogar, tecnología y ocio|Dom, technika i wolny czas|Дім, техніка та дозвілля|家居、科技和休闲
+Saison|Seasonal|Сезонное|Sazonal|Seizoen|Saison|Stagionale|De temporada|Sezonowe|Сезонне|应季商品
+Mit Produkt koppeln|Link to product|Привязать к продукту|Associar a um produto|Aan product koppelen|Associer à un produit|Collega a un prodotto|Vincular a un producto|Powiąż z produktem|Прив'язати до продукту|关联到产品
+Gekoppelt – mit weiterem Produkt koppeln|Linked – link to another product|Уже привязано – привязать к другому продукту|Associada – associar a outro produto|Gekoppeld – aan nog een product koppelen|Associée – associer à un autre produit|Collegata – collega a un altro prodotto|Vinculada – vincular a otro producto|Powiązana – powiąż z kolejnym produktem|Прив'язано – прив'язати до іншого продукту|已关联 – 关联到另一个产品
+Highlights|Highlights|Хиты недели|Destaques|Hoogtepunten|Temps forts|In evidenza|Destacados|Hity tygodnia|Хіти тижня|本周亮点
+Sortierung|Sort|Сортировка|Ordenação|Sortering|Tri|Ordinamento|Orden|Sortowanie|Сортування|排序
+Nach Ablauf|By expiry|По сроку окончания|Por validade|Op einddatum|Par fin d'offre|Per scadenza|Por vencimiento|Wg końca oferty|За строком завершення|按结束时间
+Nach Name|By name|По названию|Por nome|Op naam|Par nom|Per nome|Por nombre|Wg nazwy|За назвою|按名称
+Preis aufsteigend|Price ascending|Цена по возрастанию|Preço crescente|Prijs oplopend|Prix croissant|Prezzo crescente|Precio ascendente|Cena rosnąco|Ціна за зростанням|价格从低到高
+Preis absteigend|Price descending|Цена по убыванию|Preço decrescente|Prijs aflopend|Prix décroissant|Prezzo decrescente|Precio descendente|Cena malejąco|Ціна за спаданням|价格从高到低
+Highlights zuerst|Highlights first|Сначала хиты недели|Destaques primeiro|Hoogtepunten eerst|Temps forts d'abord|In evidenza per primi|Destacados primero|Hity tygodnia najpierw|Спочатку хіти тижня|精选优先
