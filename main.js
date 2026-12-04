@@ -609,7 +609,7 @@ class Shelfmate extends utils.Adapter {
         let product = null;
         const trace = [];
         try {
-            product = await bookLookup(ean, { lang: this.lang, note: m => trace.push(m) });
+            product = await bookLookup(ean, { ...this.bookTimers(), lang: this.lang, note: m => trace.push(m) });
         } catch (e) {
             this.log.debug(`Book lookup failed: ${e.message}`);
         }
@@ -636,6 +636,18 @@ class Shelfmate extends utils.Adapter {
             this.log.debug(`dm lookup failed: ${e.message}`);
             return null;
         }
+    }
+
+    /**
+     * Timer functions of the adapter for the book lookup (time limit of the cover search).
+     *
+     * @returns {{ setTimeout: (fn: () => void, ms: number) => unknown, clearTimeout: (h: unknown) => void }} timers
+     */
+    bookTimers() {
+        return {
+            setTimeout: (fn, ms) => this.setTimeout(fn, ms),
+            clearTimeout: h => h && this.clearTimeout(h),
+        };
     }
 
     /**
@@ -1487,7 +1499,9 @@ class Shelfmate extends utils.Adapter {
                 // the catalogue that belongs to the code (books for an ISBN, pharmacy shops for a PZN) is always asked first
                 const first = isBook || kind === 'pzn' ? true : order[0] === own1;
                 const ask = async () => {
-                    const r = isBook ? await bookLookup(ean, { lang: this.lang }) : await this.pharmacyProduct(ean);
+                    const r = isBook
+                        ? await bookLookup(ean, { ...this.bookTimers(), lang: this.lang })
+                        : await this.pharmacyProduct(ean);
                     return r ? { ...r } : null;
                 };
                 if (first) {
