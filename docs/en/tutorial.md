@@ -1238,14 +1238,11 @@ After that, ShelfMate starts like a normal app.
 
 ## Offers
 
-ShelfMate shows the offers of your stores at your products, on the Tasks page and in the view "All offers". There are two ways to get them, and you can use both:
+ShelfMate reads the offers of your stores itself: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI. Everything is built in, you only have to configure it: every store has its own switch in the settings (section "Let ShelfMate read the offers itself"). The offers then show up at your products, on the Tasks page and in the view "All offers". All stores are off until you switch them on.
 
-- ShelfMate reads the offers itself: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI, every store with its own switch (section "Let ShelfMate read the offers itself").
-- My own scripts (REWE, Kaufland) read them and save the offers in data points. ShelfMate can then write the search rules of my products into the search rules of the scripts, and look in the saved offers with the search of the product (section "Set up").
+If you already run your own scripts for REWE or Kaufland, you can link them as well (section "Link your own scripts"). That is optional: ShelfMate then writes the search rules of the products into the scripts and looks in their saved offers.
 
-Both are off by default. You choose the data points of the scripts yourself.
-
-### Set up
+### Link your own scripts (optional)
 
 1. Open the settings of the instance and go to the section "Offers".
 2. Switch on "Write the offer searches of my products" and enter the "search rules" data point of each script at "Data points for the searches".
@@ -1268,11 +1265,37 @@ Instead of my scripts, ShelfMate can read the offers of the stores itself. Each 
 5. For Kaufland switch on "Read the Kaufland offers" and enter the number of your store, for example `DE1234`. No login is needed. After the choice a field for another store appears, three at most in total.
 6. For Lidl switch on "Read the Lidl offers" and enter the number of your store, for example `DE1234`. No login is needed. The field above takes a postal code and offers the stores nearby. After the choice a field for another store appears, three at most in total. The interface of Lidl (the one of the Lidl Plus app) is unofficial too and can change.
 7. For PENNY switch on "Read the PENNY offers" and enter the number of your market, for example `230009`. No login is needed. The field above takes a postal code and offers the markets nearby. After the choice a field for another market appears, three at most in total. Markets of the same selling region have the same offers and are read only once. The pages of penny.de are not an official interface and can change.
-8. For REWE switch on "Read the REWE offers" and enter the number of your market, for example `123456` (more markets, three at most in total, are chosen in the fields below), and paste the text of the certificate and of the key (PEM, including the lines with BEGIN and END) into the two fields. ShelfMate stores both encrypted. ShelfMate does not provide a certificate, I get it myself. The interface of REWE is unofficial and can stop working at any time.
+8. For REWE switch on "Read the REWE offers" and enter the number of your market, for example `123456` (more markets, three at most in total, are chosen in the fields below), and paste the text of the certificate and of the key (PEM, including the lines with BEGIN and END) into the two fields. ShelfMate stores both encrypted. ShelfMate does not provide a certificate, I get it myself (see "Get the REWE certificate" below). The offers come from the interface of the REWE app (the mobile API of REWE). The interface of REWE is unofficial and can stop working at any time.
    Alternatively without a certificate: choose "Pickup shop only" at "REWE source" and enter the number and the postcode of your market. ShelfMate then reads the pickup offers of the REWE shop for your market, only the first market is read. That is many more offers than in the leaflet, but they are shop prices that can differ from the price in the store, and the interface names only the end of an offer, not its start. So a pickup offer counts as current until its end, I do not invent a start, and there is no "next week". The offers show up as their own shop "REWE Pickup". With "Both" the certificate comes first: every offer of the certificate stays unchanged with its store price, the pickup shop only adds offers that are surely missing there. When in doubt I leave the pickup offer out. ShelfMate reads the shop once a day with pauses between the pages (about a minute) and leaves it alone for a while after a block (HTTP 403 or 429). The interface is unofficial and can stop working at any time.
 9. Save.
 
 ShelfMate reads Kaufland once a day. REWE is read a few times more, because REWE names a late start (for example a Thursday offer) only in advance. Lidl is read once a day, on Sundays and Mondays a few more times, because the new week shows up late there. Every Lidl offer keeps its own validity, no week is invented. EDEKA is read once a day, on Sundays and Mondays once more. EDEKA names only the end of an offer, no start. So an EDEKA offer counts as current until its end, I do not invent a start, and EDEKA has no "next week". EDEKA does not give the pack size reliably, so with EDEKA and other stores the note only says "REWE & EDEKA" and does not say which is cheaper as long as the size is missing. PENNY is read once a day, on Sundays and Mondays once more. PENNY names neither a start nor an end per offer. I derive the days from the part of the offer page (Monday to Saturday, Thursday to Saturday or Friday to Saturday), which is a derivation and no promise of PENNY. At PENNY "this week" starts on Monday, so on a Sunday the week that starts tomorrow already counts as this week. Permanent price cuts are not taken as offers. The PENNY app price is kept apart and is not taken as the price of the offer. Reading takes about a minute because every section is asked one by one. I do not take offers without a price (for example "Spare 20 %" or "15 % Rabatt auf ..."), because they cannot be compared. The time differs a little on every installation. The offers are saved in the data points `offers.kaufland.*`, `offers.rewe.*`, `offers.lidl.*` and `offers.edeka.*` of the instance (this week, next week, archive) and are read like the saved offers of a script, so "Saved offers" stays empty. The archive keeps the pictures too. If a read fails, the old offers stay and the data point `status` says why. The log shows one line per read. As soon as a store is switched on, the offer search field appears at the product under "More". ShelfMate reads HIT once a day and on Sundays and Mondays a few more times, because the page can already show the new week on Sundays.
+
+### Get the REWE certificate
+
+The REWE app carries a certificate (the file `mtls_prod.pfx`) with which it identifies itself to the REWE server. ShelfMate needs it in two parts: the certificate (PEM) and the key. You take both out of the app file. The groundwork comes from the project [rewerse-engineering](https://github.com/ByteSizedMarius/rewerse-engineering). This is unofficial and at your own risk.
+
+**With a script (Windows):**
+
+1. Download the REWE app as an `.xapk` file from a download site, for example [Uptodown](https://rewe.en.uptodown.com/android/download/1220537953-x). Read the buttons carefully: you want the file itself, not the installer or store of the site.
+2. Open PowerShell in the folder with the file and run this line. It downloads the project, allows scripts for this window only and starts the script:
+
+   ```powershell
+   git clone https://github.com/ByteSizedMarius/rewerse-engineering; Set-ExecutionPolicy Bypass -Scope Process -Force; .\rewerse-engineering\docs\rewerse-engineering.ps1
+   ```
+
+3. Next to the app file you then find the certificate and the key.
+
+The script opens the app file in memory as a ZIP, which Windows Defender does not like and may warn about. Read the script before you run it.
+
+**By hand (any system):**
+
+1. Download the app as `.apk` or `.xapk`, for example from [APKPure](https://apkpure.com/de/rewe-supermarkt/de.rewe.app.mobile/download). The version hardly matters. Again: do not click the installer or store of the site.
+2. Rename the extension to `.zip` and open the file as an archive. If it contains the file `de.rewe.app.mobile.apk` (with `.xapk`, which is the case since app version 3.19), copy it out, rename it to `.zip` as well and open it.
+3. Go to the folder `res/raw` and copy out `mtls_prod.pfx`.
+4. Split the `.pfx` into certificate and key. On Windows the script of the project does it: `.\rewerse-engineering.ps1 -PfxPath "path\to\mtls_prod.pfx"`. On other systems use the openssl commands from [Torben](https://github.com/torbenpfohl/rewe-discounts/blob/main/how%20to%20get%20private.pem%20and%20private.key.txt#L16). The file uses an old format (RC2-40-CBC). Newer OpenSSL versions or other tools may have trouble with it, then convert it to a newer format first.
+
+At the end open the two files in a text editor and paste the content into ShelfMate: the certificate at "REWE certificate", the key at "REWE key", each with the lines `BEGIN` and `END`. Without a certificate you can use the REWE pickup shop instead (see above).
 
 ### Enter the search at a product
 

@@ -1237,14 +1237,11 @@ Danach lässt sich ShelfMate wie eine normale App starten.
 
 ## Angebote
 
-ShelfMate zeigt die Angebote deiner Märkte bei deinen Produkten, auf der Aufgabenseite und in der Ansicht „Alle Angebote“. Es gibt zwei Wege dorthin, du kannst beide nutzen:
+ShelfMate liest die Angebote deiner Märkte selbst: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI. Alles ist eingebaut, du musst es nur einrichten: Jeder Markt hat in den Einstellungen einen eigenen Schalter (Abschnitt „ShelfMate liest die Angebote selbst“). Die Angebote erscheinen dann bei deinen Produkten, auf der Aufgabenseite und in der Ansicht „Alle Angebote“. Alle Märkte sind ausgeschaltet, bis du sie einschaltest.
 
-- ShelfMate liest die Angebote selbst: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI, jeder Markt mit eigenem Schalter (Abschnitt „ShelfMate liest die Angebote selbst“).
-- Meine eigenen Skripte (REWE, Kaufland) lesen sie und speichern die Angebote in Datenpunkten. ShelfMate kann dann die Suchregeln meiner Produkte in die Suchregeln der Skripte schreiben und in den gespeicherten Angeboten mit der Suche des Produkts nachsehen (Abschnitt „Einrichten“).
+Betreibst du schon eigene Skripte für REWE oder Kaufland, kannst du sie zusätzlich anbinden (Abschnitt „Eigene Skripte anbinden“). Das ist optional: ShelfMate schreibt dann die Suchregeln der Produkte in die Skripte und sieht in deren gespeicherten Angeboten nach.
 
-Beides ist ausgeschaltet. Die Datenpunkte der Skripte wählst du selbst aus.
-
-### Einrichten
+### Eigene Skripte anbinden (optional)
 
 1. Öffne die Einstellungen der Instanz und gehe zum Abschnitt „Angebote“.
    Tipp: Trage bei „Postleitzahl für die Filialsuche“ direkt über der Filialnummer deine Postleitzahl ein. Das Feld darunter bietet dann die Filialen in der Nähe zur Auswahl an. Die Nummer kann ich weiterhin von Hand eintragen. Bei REWE kommen nur Märkte mit Abholservice, bei Lidl gibt es noch keine Suche.
@@ -1267,11 +1264,37 @@ Statt meiner Skripte kann ShelfMate die Angebote der Märkte selbst lesen. Jeder
 5. Schalte für Kaufland „Kaufland-Angebote abrufen“ ein und trage die Nummer deiner Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Nach der Wahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei.
 6. Schalte für Lidl „Lidl-Angebote abrufen“ ein und trage die Nummer deiner Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl und bietet die Filialen in der Nähe an. Nach der Wahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei. Auch die Schnittstelle von Lidl (die der Lidl-Plus-App) ist inoffiziell und kann sich ändern.
 7. Schalte für PENNY „PENNY-Angebote abrufen“ ein und trage die Nummer deines Marktes ein, zum Beispiel `230009`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl und bietet die Märkte in der Nähe an. Nach der Wahl erscheint ein Feld für einen weiteren Markt, insgesamt höchstens drei. Märkte mit derselben Verkaufsregion haben dieselben Angebote und werden nur einmal gelesen. Die Seiten von penny.de sind keine offizielle Schnittstelle und können sich ändern.
-8. Schalte für REWE „REWE-Angebote abrufen“ ein und trage die Nummer deines Marktes ein, zum Beispiel `123456` (weitere Märkte, insgesamt höchstens drei, wählst du in den Feldern darunter), füge den Text des Zertifikats und des Schlüssels (PEM, einschließlich der Zeilen mit BEGIN und END) in die beiden Felder ein. ShelfMate speichert beides verschlüsselt. ShelfMate liefert kein Zertifikat mit, ich besorge es selbst. Die Schnittstelle von REWE ist inoffiziell und kann jederzeit nicht mehr funktionieren.
+8. Schalte für REWE „REWE-Angebote abrufen“ ein und trage die Nummer deines Marktes ein, zum Beispiel `123456` (weitere Märkte, insgesamt höchstens drei, wählst du in den Feldern darunter), füge den Text des Zertifikats und des Schlüssels (PEM, einschließlich der Zeilen mit BEGIN und END) in die beiden Felder ein. ShelfMate speichert beides verschlüsselt. ShelfMate liefert kein Zertifikat mit, ich besorge es selbst (siehe „REWE-Zertifikat besorgen“ unten). Die Angebote kommen aus der Schnittstelle der REWE-App (der mobilen API von REWE). Die Schnittstelle von REWE ist inoffiziell und kann jederzeit nicht mehr funktionieren.
    Alternativ ohne Zertifikat: Wähle bei „REWE-Quelle“ „Nur Pickup-Shop“ und trage die Nummer und die Postleitzahl deines Marktes ein. ShelfMate liest dann die Abholangebote des REWE-Shops für deinen Markt, es wird nur der erste Markt gelesen. Das sind deutlich mehr Angebote als im Prospekt, aber es sind Shop-Preise, die vom Preis im Markt abweichen können, und die Schnittstelle nennt nur das Ende eines Angebots, keinen Start. Deshalb gilt ein Pickup-Angebot bis zu seinem Ende als aktuell, einen Start erfinde ich nicht, und es gibt keine „nächste Woche“. Die Angebote erscheinen als eigener Markt „REWE Pickup“. Mit „Beides“ hat das Zertifikat Vorrang: Jedes Angebot des Zertifikats bleibt mit seinem Marktpreis unverändert, der Pickup-Shop ergänzt nur Angebote, die dort sicher fehlen. Im Zweifel lasse ich das Pickup-Angebot weg. ShelfMate liest den Shop einmal am Tag mit Pausen zwischen den Seiten (etwa eine Minute) und lässt ihn nach einer Sperre (HTTP 403 oder 429) eine Zeit in Ruhe. Die Schnittstelle ist inoffiziell und kann jederzeit nicht mehr funktionieren.
 9. Speichere.
 
 ShelfMate liest Kaufland einmal am Tag. REWE wird ein paar Mal öfter gelesen, denn REWE nennt einen späteren Start (zum Beispiel ein Donnerstagsangebot) nur vorab. Lidl wird einmal am Tag gelesen, sonntags und montags zusätzlich, weil die neue Woche dort spät auftaucht. Jedes Lidl-Angebot behält seinen eigenen Zeitraum, es wird keine Woche erfunden. EDEKA liest ShelfMate einmal am Tag, sonntags und montags zusätzlich. EDEKA nennt nur das Ende eines Angebots, keinen Start. Deshalb gilt ein EDEKA-Angebot bis zu seinem Ende als aktuell, einen Start erfinde ich nicht, und es gibt bei EDEKA keine „nächste Woche“. Die Packungsgröße nennt EDEKA nicht verlässlich, darum steht bei EDEKA und anderen Märkten nur „REWE & EDEKA“ und kein Vergleich, welcher günstiger ist, solange die Größe fehlt. PENNY liest ShelfMate einmal am Tag, sonntags und montags zusätzlich. PENNY nennt weder Start noch Ende je Angebot. Die Tage leite ich aus dem Teil der Angebotsseite ab (Montag bis Samstag, Donnerstag bis Samstag oder Freitag bis Samstag), das ist eine Ableitung und keine Zusage von PENNY. Bei PENNY beginnt „diese Woche“ am Montag, sonntags zählt die Woche ab morgen also schon als diese Woche. Dauerhaft gesenkte Preise nimmt ShelfMate nicht als Angebot. Der PENNY-App-Preis steht getrennt und wird nicht als Preis des Angebots genommen. Das Lesen dauert etwa eine Minute, weil jede Rubrik einzeln abgefragt wird. Angebote ohne Preis (zum Beispiel „Spare 20 %“ oder „15 % Rabatt auf …“) nehme ich nicht auf, weil man sie nicht vergleichen kann. Die Uhrzeit ist bei jeder Installation etwas anders. Die Angebote liegen in den Datenpunkten `offers.kaufland.*`, `offers.rewe.*`, `offers.lidl.*` und `offers.edeka.*` der Instanz (diese Woche, nächste Woche, Archiv) und werden wie die gespeicherten Angebote eines Skripts gelesen, „Gespeicherte Angebote“ bleibt also leer. Das Archiv behält auch die Bilder. Schlägt ein Abruf fehl, bleiben die alten Angebote und der Datenpunkt `status` nennt den Grund. Das Log zeigt pro Abruf eine Zeile. Sobald ein Markt eingeschaltet ist, erscheint beim Produkt unter „Mehr“ das Feld für die Angebotssuche. HIT liest ShelfMate einmal am Tag, sonntags und montags zusätzlich, weil die Seite sonntags schon die neue Woche zeigen kann.
+
+### REWE-Zertifikat besorgen
+
+Die REWE-App trägt ein Zertifikat in sich (die Datei `mtls_prod.pfx`), mit dem sie sich beim REWE-Server ausweist. ShelfMate braucht es in zwei Teilen: als Zertifikat (PEM) und als Schlüssel. Beides holst du aus der App-Datei. Die Vorarbeit stammt aus dem Projekt [rewerse-engineering](https://github.com/ByteSizedMarius/rewerse-engineering), die Anleitung dort ist auf Englisch. Das Ganze ist inoffiziell und geschieht auf eigene Verantwortung.
+
+**Per Skript (Windows):**
+
+1. Lade die REWE-App als `.xapk`-Datei von einer Download-Seite, zum Beispiel [Uptodown](https://rewe.en.uptodown.com/android/download/1220537953-x). Achte auf die Knöpfe: Du willst die Datei selbst, nicht den Installer oder Store der Seite.
+2. Öffne PowerShell in dem Ordner mit der Datei und führe diese Zeile aus. Sie lädt das Projekt, erlaubt Skripte nur für dieses Fenster und startet das Skript:
+
+   ```powershell
+   git clone https://github.com/ByteSizedMarius/rewerse-engineering; Set-ExecutionPolicy Bypass -Scope Process -Force; .\rewerse-engineering\docs\rewerse-engineering.ps1
+   ```
+
+3. Neben der App-Datei liegen danach Zertifikat und Schlüssel.
+
+Das Skript öffnet die App-Datei im Speicher als ZIP, das mag der Windows Defender nicht und meldet eventuell eine Warnung. Lies das Skript vorher, bevor du es ausführst.
+
+**Von Hand (jedes System):**
+
+1. Lade die App als `.apk` oder `.xapk` herunter, zum Beispiel von [APKPure](https://apkpure.com/de/rewe-supermarkt/de.rewe.app.mobile/download). Die Version ist fast egal. Auch hier gilt: nicht auf den Installer oder Store der Seite klicken.
+2. Benenne die Endung in `.zip` um und öffne die Datei als Archiv. Enthält sie die Datei `de.rewe.app.mobile.apk` (bei `.xapk`, das gibt es seit der App-Version 3.19), kopiere diese heraus, benenne sie ebenfalls in `.zip` um und öffne sie.
+3. Gehe in den Ordner `res/raw` und kopiere `mtls_prod.pfx` heraus.
+4. Teile die `.pfx` in Zertifikat und Schlüssel. Unter Windows geht das mit dem Skript des Projekts: `.\rewerse-engineering.ps1 -PfxPath "Pfad\zur\mtls_prod.pfx"`. Auf anderen Systemen nimmst du die openssl-Befehle von [Torben](https://github.com/torbenpfohl/rewe-discounts/blob/main/how%20to%20get%20private.pem%20and%20private.key.txt#L16). Die Datei nutzt ein altes Format (RC2-40-CBC). Mit neuem OpenSSL oder anderen Programmen kann es Probleme geben, dann musst du sie vorher in ein neueres Format umwandeln.
+
+Zum Schluss öffnest du die beiden erzeugten Dateien in einem Texteditor und fügst den Inhalt in ShelfMate ein: Zertifikat bei „REWE-Zertifikat“, Schlüssel bei „REWE-Schlüssel“, jeweils mit den Zeilen `BEGIN` und `END`. Ohne Zertifikat kannst du stattdessen den Abholmarkt von REWE nutzen (siehe oben).
 
 ### Suche beim Produkt eintragen
 

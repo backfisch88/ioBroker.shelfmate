@@ -86,7 +86,7 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Was bereits vo
 - Inventur per Produktliste oder Scanner durchführen
 
 ### Angebote
-- Liest die Angebote von Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI selbst (öffentliche Seiten, REWE auch mit eigenem Zertifikat); Märkte werden per Postleitzahl gefunden
+- Liest die Angebote von Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI selbst (öffentliche Seiten; REWE über die Schnittstelle der REWE-App mit eigenem Zertifikat oder ohne Zertifikat über den Abholmarkt); Märkte werden per Postleitzahl gefunden
 - Zeigt die Angebote deiner Produkte in der Übersicht, auf der Aufgabenseite und in den Produktdetails; jedes Produkt hat seine eigene Suche (Wörter, und/oder, Regex, Packungsgröße)
 - Ansicht „Alle Angebote“ mit Suche und Filtern für Shop, Kategorie und Start
 - Einkaufslisten-Knopf für Angebote: Produktname und Notiz (Marke, Bezeichnung, Shop, Preis) werden getrennt, das Angebotsbild geht ebenfalls zu Bring

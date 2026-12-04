@@ -88,7 +88,7 @@ Missing ingredients can be put on the shopping list directly. What is already in
 - Do a stocktaking by product list or by scanner
 
 ### Offers
-- Reads the offers of Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI itself (public pages, REWE also with your own certificate); stores are found by postal code
+- Reads the offers of Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI itself (public pages; REWE through the interface of the REWE app with your own certificate, or without one through the pickup shop); stores are found by postal code
 - Shows the offers of your products in the overview, the Tasks page and the product details; every product has its own search (words, and/or, regex, pack size)
 - View "All offers" with search and filters for shop, category and start
 - Shopping-list button for offers: product name and note (brand, label, shop, price) are split, the offer picture goes to Bring too
