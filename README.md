@@ -87,6 +87,13 @@ Missing ingredients can be put on the shopping list directly. What is already in
 - Counting mode: every scan stocks in one piece without a location, three scans are three pieces
 - Do a stocktaking by product list or by scanner
 
+### Offers
+- Reads the offers of Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI itself (public pages, REWE also with your own certificate); stores are found by postal code
+- Shows the offers of your products in the overview, the Tasks page and the product details; every product has its own search (words, and/or, regex, pack size)
+- View "All offers" with search and filters for shop, category and start
+- Shopping-list button for offers: product name and note (brand, label, shop, price) are split, the offer picture goes to Bring too
+- Optional link to the offer scripts (REWE, Kaufland) for existing setups
+
 ### Overview and notifications
 
 - Show the whole stock by storage location

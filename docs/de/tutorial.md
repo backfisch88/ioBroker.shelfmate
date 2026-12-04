@@ -1237,12 +1237,12 @@ Danach lässt sich ShelfMate wie eine normale App starten.
 
 ## Angebote
 
-ShelfMate sucht nicht selbst im Markt nach Angeboten. Das machen meine eigenen Skripte (REWE, Kaufland), sie speichern die Angebote in Datenpunkten. ShelfMate kann zwei Dinge dazu tun, beide sind ausgeschaltet:
+ShelfMate zeigt die Angebote deiner Märkte bei deinen Produkten, auf der Aufgabenseite und in der Ansicht „Alle Angebote“. Es gibt zwei Wege dorthin, du kannst beide nutzen:
 
-- Die Suchregeln meiner Produkte in die Suchregeln der Skripte schreiben.
-- In den gespeicherten Angeboten der Skripte mit der Suche des Produkts nachsehen: Angebote bei den Produkten und in den Aufgaben anzeigen und die Suche im Produkteditor prüfen.
+- ShelfMate liest die Angebote selbst: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI, jeder Markt mit eigenem Schalter (Abschnitt „ShelfMate liest die Angebote selbst“).
+- Meine eigenen Skripte (REWE, Kaufland) lesen sie und speichern die Angebote in Datenpunkten. ShelfMate kann dann die Suchregeln meiner Produkte in die Suchregeln der Skripte schreiben und in den gespeicherten Angeboten mit der Suche des Produkts nachsehen (Abschnitt „Einrichten“).
 
-Die Datenpunkte wählst du selbst aus.
+Beides ist ausgeschaltet. Die Datenpunkte der Skripte wählst du selbst aus.
 
 ### Einrichten
 
@@ -1422,6 +1422,16 @@ Unterstützt werden unter anderem:
 - Gefrierfach-Etiketten
 
 Welche Etikettentypen verfügbar sind, wählst du in den Instanz-Einstellungen im ioBroker-Admin unter „Etiketten-Knöpfe in der App“.
+
+### Gefrier-Etiketten
+
+Tippe auf der Produktseite auf „Gefrier-Etikett“ oder „Gefrier-EAN-Etikett“. Es öffnet sich ein Fenster:
+
+- **Eingefroren am:** steht auf heute, du kannst ein anderes Datum wählen.
+- **Zweite Zeile:** optional, zum Beispiel „Haltbar bis“ oder das Gewicht. Leer heißt, es steht keine zweite Zeile auf dem Etikett.
+- **Mit Linie zum Schreiben:** erscheint, sobald ein Text drinsteht. Dann druckt ShelfMate dahinter eine Linie zum Ausfüllen.
+
+Text und Haken lassen sich in den App-Einstellungen unter „Etiketten“ vorbelegen. Mit „OK“ erstellst du das Etikett.
 
 ### Beispiel: Niimbot B1
 

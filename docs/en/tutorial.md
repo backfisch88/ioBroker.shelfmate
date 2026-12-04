@@ -1238,12 +1238,12 @@ After that, ShelfMate starts like a normal app.
 
 ## Offers
 
-ShelfMate does not search the store for offers itself. My own scripts do that (REWE, Kaufland), they save the offers in data points. ShelfMate can do two things for them, both are off by default:
+ShelfMate shows the offers of your stores at your products, on the Tasks page and in the view "All offers". There are two ways to get them, and you can use both:
 
-- Write the search rules of my products into the search rules of the scripts.
-- Look in the saved offers of the scripts with the search of the product: show offers at the products and in the tasks and check the search in the product editor.
+- ShelfMate reads the offers itself: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI, every store with its own switch (section "Let ShelfMate read the offers itself").
+- My own scripts (REWE, Kaufland) read them and save the offers in data points. ShelfMate can then write the search rules of my products into the search rules of the scripts, and look in the saved offers with the search of the product (section "Set up").
 
-You choose the data points yourself.
+Both are off by default. You choose the data points of the scripts yourself.
 
 ### Set up
 
@@ -1423,6 +1423,16 @@ Supported are, among others:
 - Freezer labels
 
 Which label types are available, you choose in the instance settings in the ioBroker admin under "Label buttons in the app".
+
+### Freezer labels
+
+Tap "Freezer label" or "Freezer EAN label" on the product page. A dialog opens:
+
+- **Frozen on:** set to today, you can pick another date.
+- **Second line:** optional, for example "Best before" or the weight. Empty means no second line on the label.
+- **With a line to write on:** appears as soon as there is text. ShelfMate then prints a line behind it to fill in.
+
+Text and check mark can be preset in the app settings under "Labels". Tap "OK" to create the label.
 
 ### Example: Niimbot B1
 
