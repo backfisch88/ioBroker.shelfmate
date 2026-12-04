@@ -1,0 +1,3 @@
+Zweite Zeile|Second line|Вторая строка|Segunda linha|Tweede regel|Deuxième ligne|Seconda riga|Segunda línea|Druga linia|Другий рядок|第二行
+Leer = keine zweite Zeile.|Empty = no second line.|Пусто = без второй строки.|Vazio = sem segunda linha.|Leeg = geen tweede regel.|Vide = pas de deuxième ligne.|Vuoto = nessuna seconda riga.|Vacío = sin segunda línea.|Puste = bez drugiej linii.|Порожньо = без другого рядка.|留空 = 不显示第二行。
+Mit Linie zum Schreiben|With a line to write on|С линией для записи|Com linha para escrever|Met een lijn om op te schrijven|Avec une ligne pour écrire|Con una linea su cui scrivere|Con una línea para escribir|Z linią do pisania|З лінією для запису|带可书写的横线

@@ -79,7 +79,7 @@ Missing ingredients can be put on the shopping list directly. What is already in
 - Capture barcodes with the phone camera or a scanner
 - Create and print QR codes for storage locations
 - Print EAN and QR labels in your own sizes, for example 50 × 30 mm
-- Labels for shelves, boxes, the freezer (with a free text line, for example the weight) and opened products; an EAN label and a freezer label with EAN and freezing date can also be printed from the product page
+- Labels for shelves, boxes, the freezer (with a free text line, for example the weight) and opened products; an EAN label and a freezer label with EAN and freezing date can also be printed from the product page; a dialog lets you change the freezing date (today by default) and the second line
 - Choose which labels the app offers
 - Code library: save your own codes (for example from other scanners or apps), print them as labels and choose which of the control codes go into the PDF
 - Scanner mode for stocking in and out without the web app open; scanners with a USB dongle or Bluetooth are read directly on the ioBroker host
@@ -298,6 +298,9 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 
 ## Changelog
 ### **WORK IN PROGRESS**
+- New: the freezer labels (with and without EAN) open a small dialog with the date (today by default) and a second line; an empty second line stays empty, a check mark adds a line to write on; text and check mark can be preset under settings, labels
+- Changed: the freezer label with EAN also shows the second line
+- Fix: adapter timers instead of plain setTimeout / custom sleep functions (repochecker S5005, S5051), offer reads stop when the adapter stops
 - Fix: Bring! notes are kept within 200 bytes (Bring! cuts longer ones, which made every update fail); when the full note is too long it shrinks to shop and price, then whole offers are dropped, never half an offer
 - Fix: "All offers": all highlights of all shops are shown together, none is cut off by the 150 limit
 - Fix: tags in the overview tiles have spacing again in portrait, brand and size always on their own line, category removed there

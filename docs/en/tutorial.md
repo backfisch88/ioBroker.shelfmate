@@ -290,7 +290,7 @@ Tick "Freezer location" when editing a location (chest freezer, freezer drawer).
 - **Moving into the freezer:** when you move a product from a normal location into a freezer location, the best-before date is set to today plus the frozen shelf life. Moving it back keeps that date.
 - **Opening:** choose "When opened, move to" (for example the fridge) on the freezer location. If you open a package from the freezer, it moves there automatically. The date then follows the shelf life after opening, and undo takes the move back. The history shows the move (for example "Chest → Fridge"), and "Undo opening" on the product page puts the package back into the freezer.
 - **Bought frozen:** tick "Frozen product" on the product page for products you buy frozen, such as chips. They keep their normal shelf life, also in the freezer.
-- **Vacuum-sealed and frozen:** cold cuts keep the same barcode. Give the product its own frozen value and print the "Freezer EAN label" from the product page.
+- **Vacuum-sealed and frozen:** cold cuts keep the same barcode. Give the product its own frozen value and print the "Freezer EAN label" from the product page. A dialog opens with the date "Frozen on" (today by default) and a "Second line". If it stays empty, no second line is printed. If there is text, the check mark "With a line to write on" adds a line behind it. Text and check mark can be preset under settings, labels. This applies to both freezer labels.
 
 The date is only filled in automatically if automatic shelf life is switched on for stocking in; you can always change it by hand.
 
