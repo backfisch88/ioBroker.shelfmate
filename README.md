@@ -297,93 +297,15 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### **WORK IN PROGRESS**
-- New: the freezer labels (with and without EAN) open a small dialog with the date (today by default) and a second line; an empty second line stays empty, a check mark adds a line to write on; text and check mark can be preset under settings, labels
-- Changed: the freezer label with EAN also shows the second line
-- Fix: adapter timers instead of plain setTimeout / custom sleep functions (repochecker S5005, S5051), offer reads stop when the adapter stops
-- Fix: Bring! notes are kept within 200 bytes (Bring! cuts longer ones, which made every update fail); when the full note is too long it shrinks to shop and price, then whole offers are dropped, never half an offer
-- Fix: "All offers": all highlights of all shops are shown together, none is cut off by the 150 limit
-- Fix: tags in the overview tiles have spacing again in portrait, brand and size always on their own line, category removed there
-- Changed: filter pills in "All offers" look like those in the overview and scroll to the screen edge
-- Changed: "All offers" search has a filter button like the overview, it unfolds sorting and categories (dropdowns side by side) and "highlights first"; "highlights first" is on by default
-- Changed: the search bar in "All offers" stays at the top when scrolling, like in the overview
-- Fix: if the client script does not load, it is retried and the error message names what the server returned
-- Changed: products of a group show the group name in the Offers view (for example "Butter") and their offers are one card
-- New: REWE offers without a certificate: choose the REWE source in the settings, certificate only (as before), pickup shop only, or both; in the combined mode the certificate comes first and every certificate offer keeps its store price, the pickup shop only adds offers that are missing; pickup offers show as their own shop "REWE Pickup", their price is the price of the shop and they have no start date
-- New: third view "All offers" on the Tasks page: the offers of all shops in one list, common categories, search, filters for shop, category and start; a small link icon on every offer (colored when the offer is linked already) opens a product search, the words of the offer become (another) offer search of the product you tap
-- Changed: shops are sorted alphabetically (settings, shop filter in "All offers", offer preview, tutorial)
-- New: the "Offers" view of your products has a search bar with filter (sort by expiry/name/price), shop pills and now/later chips; the "Searched" section is filtered too
-- Changed: the header of a group in the stock list shows the soonest best-before date of its products and the lowest offer / coming offer price of all of them
-- Fixed: a scan of the barcode reader counts with the time it was scanned, so a third scan inside the repeated-scan time is no longer lost to processing delays
-- New: "All offers" has a cart button next to the link button: the offer goes on the shopping list with shop and price in the note, marked as an offer
-- Fixed: a regex search with lookaheads ("^(?=.*a)(?=.*b).*$") now also finds offers whose text has line breaks
-- New: a regex and plain texts can be mixed as alternatives ("regex:/…/i | Bertolli Olivenöl"), ShelfMate turns it into one regex for the scripts; linking an offer to a product with a regex search adds the text as another alternative instead of replacing anything; a search with several regex that are not separated by a bar is rejected with a clear message
-- New: the shopping-list button of "All offers" splits the name: a brand in capitals and a label in quotes go into the Bring note ("K-PURLAND Hähnchen »Pollo Fino«" becomes name "Hähnchen" with note "K-PURLAND »Pollo Fino«")
-- Fixed: the shopping-list button of "All offers" shows the green check at once, keeps it after reloading as long as the item is on the list, and the list no longer jumps when the item arrives
-- Changed: several shops can be selected at once in "Offers" and "All offers"
-- Changed: the offer preview of a product lists offers that have ended last, dimmed (when others are running), and says how many of the matches they are
-- New: ALDI as a seventh source of offers (ALDI SÜD and ALDI Nord shown together as "ALDI", public pages, no login), stores found by postal code, up to three stores; ALDI SÜD names only the start of an offer, so its end is assumed to be the Saturday of that week
-- New: HIT as a sixth source of offers (public offer page of hit.de, no login), markets found by postal code (or by name), up to three markets; the app price counts as card price
-- Changed: "All offers" shows the shop in the line below the title; "Ab Donnerstag:" no longer spoils the order; new sorting by name, price ascending or price descending (next to the search); a small x in the search field clears it; switch "Highlights first" puts the highlights of the shops ("Knüller", "Highlights der Woche", "Knaller") in a section on top; in landscape and on wide screens the list uses the same number of columns as the other views
-- New: filter "Highlights" in "All offers" for the themes of the shops ("Highlights der Woche", "Knüller", "Knaller")
-- New: offer pictures in "All offers", on the link page and in the offers of a product; they are loaded once from the shop, made small on the ioBroker host (ImageMagick) and kept in memory
-- Fix: choosing a category in "All offers" no longer jumps back to the top, the chosen chip stays visible
-- Fix: categories in "All offers": pizza sauce and dough are no longer frozen, pizza in compound words is found, more keywords; Kaufland now saves all categories of an offer
-- Changed: bundle offers show the count ("3 × 250 g"), Kaufland multi-buy offers without a count are marked "Mengenangebot" instead of showing a single pack size
-- Changed: PENNY "this week" starts on Monday, on a Sunday the week from tomorrow already counts as this week
-- New: PENNY as a fifth source of offers (public pages of penny.de, no login), with store search by postal code and up to three markets
-- New: store search by postal code in the offers settings, a postal code field above the store number of Kaufland, REWE and EDEKA offers the stores nearby (the number can still be typed by hand), up to three stores per shop (Kaufland, REWE, EDEKA, Lidl) via extra selection fields; the store search now also covers Lidl
-- Removed: tile view, the overview is a list only
-- New: setting "Tile size" for wide screens and landscape (replaces the fixed number of columns): the number of columns follows the screen width, shown next to the slider (always for the wide side of the device, in portrait the list stays at one column); applies to overview, all offers, offers, storage places and history; tiles have a fixed order in every width (name, badges, brand/category/size, storage place); narrow tiles (below about 340 px) switch to a compact layout, so badges, price, tags and cart no longer overlap, also for grouped products; the settings boxes use up to 4 columns; no width limit on very wide screens
-- Fixed: the info icon next to a heading pushed the card below it down
-- Changed: landscape on phones: list view in overview with 3 columns, smaller tile images, cards in tasks and settings equally high side by side
-- Changed: landscape on phones: 3 tiles in overview, offers, storage places and history, two columns in tasks and settings, centered Tasks/Offers switch, storage buttons two per row
-- Changed: on wide screens (from 1000 px) the cards of the Tasks page and the settings flow in two columns
-- Changed: on wide screens the offers use the full width in columns, like the overview (2, 3, or 4 in tile view)
-- Changed: Tasks/Offers switch uses the same style as the light/dark switch in the settings
-- Changed: Tasks/Offers switch back to the calm look of the other controls
-- Fixed: empty message on the Tasks page no longer slides in
-- Fixed: Tasks/Offers switch no longer moves the content, it only fades
-- Changed: every tile reserves the price row, so titles line up
-- Fixed: opening and closing a group was sluggish with many products (only tiles near the screen are animated now, shorter animations)
-- Changed: opened group header shows all badges in one row with a gap
-- Changed: in the tile view the offer prices always sit in the second badge row
-- New: dot on the Tasks tab for offers not seen yet; it goes away after a look at the Offers view and comes back with new offers or prices
-- Changed: "Searched for" list is open by default (still collapsible, the choice is remembered)
-- Changed: offers moved from the Tasks list to their own page; a switch "Tasks | Offers (n)" at the top of the Tasks tab, only shown when offers are on, with a sliding highlight
-- New: Bring name and note moved to the product (group tab), shared by the whole group; the name is used on every way to the shopping list, empty means the title
-- New: shopping cart on every product in the Offers tile; the normal cart also writes the offer note (format `Barilla · REWE 0,88 € bis 21.11.`, later offers `ab Do. 26.11.: ...`)
-- New: items on the Bring list are updated with new offers (hourly and on new offers); ticked-off items never come back
-- New: offer picture is taken over into Bring (under 700 KiB, ImageMagick); new options "Offer picture in Bring" and picture folder. Replaces the BringManager script
-- New: unified offer search syntax in ShelfMate and both scripts: space or `&&` = and, `|` or `||` = or, `((text))` must appear anywhere, `[[text]]` in the description, `!!word` excludes (REWE script 1.6.0, Kaufland script 0.5.0)
-- New: `&&` and `||` buttons in the search editor; tapped terms are joined with a space
-- New: "Offers" section on the Tasks page, one row per product with a current or starting offer, plus a "Searched for" list of products without an offer and when they were last on offer
-- New: offers that start later show a blue marker with the weekday ("from Thu") in the product list, product details and the Tasks list
-- Changed: the Tasks list shows all offers of a product in one tile, one line per store with price; later offers marked "from Thu"
-- New: REWE bonus shown as "1.11 € +0.10 €" (bonus in red, it is credit, not a discount)
-- New: offers with a card price (Kaufland Card XTRA) show only the card price, marked "Card"
-- New: search by pack size, for example `De Cecco ((je 500 g))`
-- New: offers show the pack size (for example "250 g"), read from the description (REWE) or the unit (Kaufland)
-- Changed: the "Searched for" section on the Tasks page is collapsed by default
-- Changed: inside a group the offer badge is shown once on the group, not on every product; more space around group rows
-- Changed: faster saving and cart: only changed data is sent to the app, product pictures are loaded as separate files and cached by the browser, the overview is drawn once per change and group lookups are cached
-- Changed: Offers tile: divider over the full width, prices flush right, cart in the top right corner
-- Fixed: the check mark on the cart (product is on the shopping list) is shown again after a restart, for every product that is on the Bring list
-- Fixed: the "Searched for" heading on the Tasks page sat a few pixels right of the other headings
-- Fixed: the Bring! picture now belongs to the offer the note leads with (e.g. the cheaper Kaufland offer) and replaces an older picture of another offer
-- Changed: skipped or failed Bring! pictures are logged
-- Fixed: the offer picture is also found under other field names and in a second data point with the same offer
-- Changed: the log lists how many offers with picture each offers data point has
-- Fixed: the offer search field in the product editor is also there with the built-in offer reading
-- Fixed: EDEKA is read with the same request as the working test (HTTP 403 before)
-- Changed: the REWE bonus is shown as a small badge to the left of the price, prices line up; "from Thu" markers and the bonus badge use the accent colour
-- New: ShelfMate reads the offers of Kaufland (store number), REWE (market number, own certificate pasted as text, stored encrypted) Lidl (store numbers, no login) and EDEKA (market numbers, no login) itself, switchable per store in the settings; saved in its own data points with this week, next week and archive (with pictures)
-- Fixed: collapsed group tiles sat a few pixels lower than their neighbour in the tile view
-- Fixed: the offer badge is also shown on the tiles of the overview, also on collapsed groups
-- Fixed: the offer preview counted the same offer once per data point
-- New: optional link to offer scripts (REWE, Kaufland): write the offer search of products into the search rules of the scripts; search the saved offers with the search of each product and show them with a % badge, "from" for offers that start later and "last on offer"; live preview of a search in the product editor with tappable terms, exclusions and a regex switch; own name and note for Bring per product; all off by default and set in the instance settings
-- New: codes made of letters and digits (Amazon FNSKU like X001R86CKT, shop article numbers; 6 to 20 characters) are accepted as product codes; the product is created as "New product" plus the code, to be renamed once, no online search
-- Fixed: labels of scales with a store's own number (for example 2806 for carrots at REWE) are recognised; the product is created as "New product 2806" to be renamed once, the number is remembered
+### 0.7.0 (2026-12-04)
+- New: offers of seven shops (Kaufland, REWE, Lidl, EDEKA, PENNY, HIT, ALDI), store search by postal code, offer pictures
+- New: "Offers" page and view "All offers" with search, filters and shopping-list button (name and note split)
+- New: offer search with and/or, regex and plain text mixed
+- New: offers in the Bring list (note, picture, updates)
+- New: freezer labels (with and without EAN) with a dialog for date and second line
+- Changed: tile view removed, better layout on wide screens and in landscape
+- Fixed: length of Bring notes, counting of scans, many small offer fixes
+- Fixed: adapter timers (repochecker S5005, S5051)
 
 ### 0.6.0 (2026-11-18)
 - New: the action for two scans is configurable (for example two scans = open, three scans = take out); new action "Take out"; one scan stays stock in
