@@ -34,6 +34,7 @@ const { lookupBarcode } = require('./lib/offLookup');
 const { bookLookup } = require('./lib/books');
 const { lookupOrder, SOURCES } = require('./lib/lookupOrder');
 const { findStores } = require('./lib/storeFinder');
+const { migrateMarkets, flattenMarkets, FIELD_OF } = require('./lib/shopMarkets');
 const codes = require('./www/scanCodes');
 const { splitOfferName } = require('./www/offerName');
 const { webLookup, nameImages, pharmacyLookup } = require('./lib/webLookup');
@@ -126,6 +127,27 @@ class Shelfmate extends utils.Adapter {
     }
 
     /**
+     * The settings of the markets of the shops changed from one field per market to one list. A restart follows
+     * when the settings were saved in the new form.
+     *
+     * @returns {Promise<boolean>} true when the settings were changed
+     */
+    async upgradeMarkets() {
+        const patch = migrateMarkets(this.config);
+        if (!patch) {
+            return false;
+        }
+        try {
+            await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, { native: patch });
+            this.log.info('Settings of the markets of the shops moved to one list per shop');
+            return true;
+        } catch (e) {
+            this.log.debug(`Could not update the markets of the shops: ${e.message}`);
+            return false;
+        }
+    }
+
+    /**
      * @param {Partial<utils.AdapterOptions>} [options] adapter options
      */
     constructor(options) {
@@ -165,6 +187,10 @@ class Shelfmate extends utils.Adapter {
         if (await this.upgradeLookupOrder()) {
             return;
         }
+        if (await this.upgradeMarkets()) {
+            return;
+        }
+        flattenMarkets(this.config);
 
         const port = Number(this.config.port);
         if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -1730,9 +1756,9 @@ class Shelfmate extends utils.Adapter {
             try {
                 list = await findStores(String(msg.chain || ''), String(msg.zip || ''), {
                     lang: this.lang,
-                    emptyEntry: true,
-                    keep: msg.keep,
-                    skip: [msg.skip1, msg.skip2],
+                    // one list per shop: the chosen markets stay in the list and every market can be taken off again
+                    emptyEntry: false,
+                    keep: this.config[FIELD_OF[String(msg.chain || '')]],
                 });
             } catch (e) {
                 this.log.warn(`Store search for ${String(msg.chain).slice(0, 20)} failed: ${e.message}`);

@@ -304,6 +304,11 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
+### 0.7.2 (2026-12-05)
+- New: several markets per shop chosen with checkmarks, every offer shows which markets have it
+- Fixed: duplicate Kaufland offers in "All offers"
+- Changed: pauses between requests, `@types/node` 22
+
 ### 0.7.1 (2026-12-05)
 - New: EDEKA market search by postal code
 - New: filter food / non-food in "All offers"

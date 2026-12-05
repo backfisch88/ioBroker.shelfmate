@@ -39,3 +39,4 @@ Nach Name|By name|По названию|Por nome|Op naam|Par nom|Per nome|Por no
 Preis aufsteigend|Price ascending|Цена по возрастанию|Preço crescente|Prijs oplopend|Prix croissant|Prezzo crescente|Precio ascendente|Cena rosnąco|Ціна за зростанням|价格从低到高
 Preis absteigend|Price descending|Цена по убыванию|Preço decrescente|Prijs aflopend|Prix décroissant|Prezzo decrescente|Precio descendente|Cena malejąco|Ціна за спаданням|价格从高到低
 Highlights zuerst|Highlights first|Сначала хиты недели|Destaques primeiro|Hoogtepunten eerst|Temps forts d'abord|In evidenza per primi|Destacados primero|Hity tygodnia najpierw|Спочатку хіти тижня|精选优先
+In allen gewählten Märkten|In all chosen markets|Во всех выбранных магазинах|Em todas as lojas escolhidas|In alle gekozen winkels|Dans tous les magasins choisis|In tutti i negozi scelti|En todas las tiendas elegidas|We wszystkich wybranych sklepach|В усіх вибраних магазинах|所有已选商店

@@ -1,6 +1,6 @@
 {
   "name": "iobroker.shelfmate",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Household inventory with barcode scanning, storage locations, minimum stock and shopping list",
   "author": {
     "name": "Henrik Schoenhofen",
@@ -39,7 +39,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
     "@tsconfig/node22": "^22.0.6",
-    "@types/node": "^25.9.12"
+    "@types/node": "^22.20.5"
   },
   "main": "main.js",
   "files": [
