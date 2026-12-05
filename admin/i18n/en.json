@@ -201,7 +201,7 @@
     "offersLidlStore2": "Another Lidl store (optional)",
     "offersLidlStore3": "Third Lidl store (optional)",
     "offersFetchEdeka": "Read the EDEKA offers",
-    "offersFetchEdekaHelp": "ShelfMate reads the offers of your EDEKA market from the web interface of edeka.de and keeps them as saved offers (this week, next week, archive). No login is needed. EDEKA gives only the end of an offer, no start, so an offer counts as current until its end. Offers without a price (percent promotions) are not taken over. The interface is not official and can stop working at any time. You use it at your own risk.",
+    "offersFetchEdekaHelp": "ShelfMate reads the offers of your EDEKA market from the offer page on edeka.de. You find the market with your postal code, its number is the one in the address of the market page (edeka.de/maerkte/NUMBER/). EDEKA gives only the end of an offer, offers without a price are not taken over. The page can change at any time. You use it at your own risk.",
     "offersEdekaMarket": "EDEKA market number",
     "offersEdekaMarket2": "Another EDEKA market (optional)",
     "offersEdekaMarket3": "Third EDEKA market (optional)",

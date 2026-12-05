@@ -304,6 +304,13 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
+### 0.7.1 (2026-12-05)
+- New: EDEKA market search by postal code
+- New: filter food / non-food in "All offers"
+- Changed: EDEKA offers reader rewritten
+- Changed: moving stock no longer triggers a shopping-list reorder
+- Fixed: scanner reading (own process, lost key release, scan line)
+
 ### 0.7.0 (2026-12-04)
 - New: offers of seven shops (Kaufland, REWE, Lidl, EDEKA, PENNY, HIT, ALDI), store search by postal code, offer pictures
 - New: "Offers" page and view "All offers" with search, filters and shopping-list button (name and note split)

@@ -1588,25 +1588,37 @@ class Shelfmate extends utils.Adapter {
                     return;
                 }
                 // a QR code with several lines (group + name) arrives as separate scans a split second apart: join them
+                // barcodes and control codes are scans of their own: never join them with a neighbouring line
+                const single = l => /^\d{6,14}$/.test(l) || /^SM:/i.test(l);
+                if (this.lineBuf && (single(text) || single(this.lineBuf))) {
+                    this.flushScanLine();
+                }
                 if (!this.lineBuf) {
                     // the time of the scan itself counts for the repeated-scan window, not the time it has been processed
                     this.lineAt = Date.now();
                 }
                 this.lineBuf = this.lineBuf ? `${this.lineBuf}\n${text}` : text;
                 this.clearTimeout(this.lineTimer);
-                this.lineTimer = this.setTimeout(() => {
-                    const joined = this.lineBuf;
-                    const at = this.lineAt || Date.now();
-                    this.lineBuf = '';
-                    this.lineAt = 0;
-                    // one scan after the other, a lookup of a new barcode must not overtake the next scan
-                    this.scanChain = (this.scanChain || Promise.resolve())
-                        .then(() => this.handleScan(joined, at))
-                        .catch(e => this.log.warn(`Scan failed: ${e.message}`));
-                }, 300);
+                this.lineTimer = this.setTimeout(() => this.flushScanLine(), 300);
             },
         });
         this.reader.start();
+    }
+
+    /** Hands the waiting scan line over to the booking. */
+    flushScanLine() {
+        this.clearTimeout(this.lineTimer);
+        const joined = this.lineBuf;
+        if (!joined) {
+            return;
+        }
+        const at = this.lineAt || Date.now();
+        this.lineBuf = '';
+        this.lineAt = 0;
+        // one scan after the other, a lookup of a new barcode must not overtake the next scan
+        this.scanChain = (this.scanChain || Promise.resolve())
+            .then(() => this.handleScan(joined, at))
+            .catch(e => this.log.warn(`Scan failed: ${e.message}`));
     }
 
     armScanTimer() {

@@ -201,7 +201,7 @@
     "offersLidlStore2": "Weitere Lidl-Filiale (optional)",
     "offersLidlStore3": "Dritte Lidl-Filiale (optional)",
     "offersFetchEdeka": "EDEKA-Angebote abrufen",
-    "offersFetchEdekaHelp": "ShelfMate liest die Angebote deines EDEKA-Marktes über die Web-Schnittstelle von edeka.de und speichert sie als gespeicherte Angebote (diese Woche, nächste Woche, Archiv). Eine Anmeldung ist nicht nötig. EDEKA nennt nur das Ende eines Angebots, keinen Start, deshalb gilt ein Angebot bis zu seinem Ende als aktuell. Angebote ohne Preis (Prozentaktionen) werden nicht übernommen. Die Schnittstelle ist inoffiziell und kann jederzeit nicht mehr funktionieren. Die Nutzung geschieht auf eigene Verantwortung.",
+    "offersFetchEdekaHelp": "ShelfMate liest die Angebote deines EDEKA-Marktes von der Angebotsseite auf edeka.de. Den Markt findest du über die Postleitzahl, seine Nummer ist die Zahl aus der Adresse der Marktseite (edeka.de/maerkte/NUMMER/). EDEKA nennt nur das Ende eines Angebots, Angebote ohne Preis werden nicht übernommen. Die Seite kann sich jederzeit ändern. Die Nutzung geschieht auf eigene Verantwortung.",
     "offersEdekaMarket": "EDEKA-Marktnummer",
     "offersEdekaMarket2": "Weiterer EDEKA-Markt (optional)",
     "offersEdekaMarket3": "Dritter EDEKA-Markt (optional)",
