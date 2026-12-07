@@ -157,6 +157,8 @@
       var done = function (err, val) { setTimeout(function () { cb(err ? String(err.message || err) : null, val); }, 0); };
       if (name === 'subscribe') return done(null);
       if (name === 'getState') {
+        // the answer to a command is kept here: asking for it must not fetch the whole data again (the app asks every 300 ms)
+        if (args[0] === ID_RESPONSE) return done(null, lastResponse);
         snap().then(function (s) { done(null, stateOf(s, args[0])); }, done);
         return;
       }

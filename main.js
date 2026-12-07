@@ -1094,7 +1094,10 @@ class Shelfmate extends utils.Adapter {
             return { id, ok: false, error: 'Offer not found' };
         }
         // "K-PURLAND Hähnchen »Pollo Fino«": the name goes on the list, brand and label into the note
-        const split = splitOfferName(offer.product, offer.brand);
+        const split = splitOfferName(offer.product, offer.brand, [
+            ...Object.values(this.inv.data.products).map(p => p.brand),
+            ...(this.offers ? this.offers.brands() : []),
+        ]);
         const oneLine = t =>
             String(t)
                 .replace(/[,;\n]+/g, ' ')

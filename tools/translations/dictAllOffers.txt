@@ -20,15 +20,16 @@ Angebotssuche|Offer search|Поиск предложений|Pesquisa de ofertas
 {1} weitere – Suche eingrenzen|{1} more – narrow the search|ещё {1} – уточните поиск|mais {1} – restrinja a pesquisa|nog {1} – verfijn de zoekopdracht|{1} de plus – affinez la recherche|altri {1} – restringi la ricerca|{1} más – acota la búsqueda|jeszcze {1} – zawęź wyszukiwanie|ще {1} – уточніть пошук|还有 {1} 条 – 请缩小搜索范围
 Kein Produkt gefunden|No product found|Продукт не найден|Nenhum produto encontrado|Geen product gevonden|Aucun produit trouvé|Nessun prodotto trovato|No se encontró ningún producto|Nie znaleziono produktu|Продукт не знайдено|未找到产品
 Obst & Gemüse|Fruit & vegetables|Фрукты и овощи|Fruta e legumes|Groente & fruit|Fruits et légumes|Frutta e verdura|Frutas y verduras|Owoce i warzywa|Фрукти та овочі|水果和蔬菜
-Fleisch, Wurst & Fisch|Meat, sausage & fish|Мясо, колбасы и рыба|Carne, enchidos e peixe|Vlees, worst & vis|Viande, charcuterie et poisson|Carne, salumi e pesce|Carne, embutidos y pescado|Mięso, wędliny i ryby|М'ясо, ковбаси та риба|肉类、香肠和鱼
-Milch, Käse & Eier|Milk, cheese & eggs|Молоко, сыр и яйца|Leite, queijo e ovos|Melk, kaas & eieren|Lait, fromage et œufs|Latte, formaggi e uova|Leche, queso y huevos|Mleko, ser i jajka|Молоко, сир і яйця|牛奶、奶酪和鸡蛋
-Brot & Backwaren|Bread & bakery|Хлеб и выпечка|Pão e pastelaria|Brood & banket|Pain et viennoiserie|Pane e prodotti da forno|Pan y panadería|Chleb i wypieki|Хліб та випічка|面包和烘焙
-Tiefkühl|Frozen|Замороженное|Congelados|Diepvries|Surgelés|Surgelati|Congelados|Mrożonki|Заморожене|冷冻食品
+Fleisch & Fisch|Meat & fish|Мясо и рыба|Carne e peixe|Vlees & vis|Viande et poisson|Carne e pesce|Carne y pescado|Mięso i ryby|М'ясо та риба|肉类和鱼
+Milch & Käse|Milk & cheese|Молоко и сыр|Leite e queijo|Melk & kaas|Lait et fromage|Latte e formaggi|Leche y queso|Mleko i ser|Молоко та сир|牛奶和奶酪
+Brot & Gebäck|Bread & pastries|Хлеб и выпечка|Pão e pastelaria|Brood & gebak|Pain et viennoiseries|Pane e dolci da forno|Pan y bollería|Chleb i wypieki|Хліб та випічка|面包和糕点
+Fertig- & Tiefkühlprodukte|Ready meals & frozen food|Готовые блюда и заморозка|Pratos prontos e congelados|Kant-en-klaar & diepvries|Plats préparés et surgelés|Piatti pronti e surgelati|Platos preparados y congelados|Dania gotowe i mrożonki|Готові страви та заморожене|即食和冷冻食品
 Getränke|Drinks|Напитки|Bebidas|Dranken|Boissons|Bevande|Bebidas|Napoje|Напої|饮料
-Kaffee, Süßes & Snacks|Coffee, sweets & snacks|Кофе, сладости и снеки|Café, doces e snacks|Koffie, snoep & snacks|Café, douceurs et snacks|Caffè, dolci e snack|Café, dulces y snacks|Kawa, słodycze i przekąski|Кава, солодощі та снеки|咖啡、甜食和零食
-Vorrat & Feinkost|Pantry & delicatessen|Бакалея и деликатесы|Despensa e charcutaria fina|Voorraad & delicatessen|Épicerie et traiteur|Dispensa e gastronomia|Despensa y delicatessen|Spiżarnia i delikatesy|Бакалія та делікатеси|储备食品和熟食
-Drogerie & Tiere|Drugstore & pets|Дрогерия и животные|Drogaria e animais|Drogisterij & dieren|Droguerie et animaux|Drogheria e animali|Droguería y mascotas|Drogeria i zwierzęta|Дрогері та тварини|日化用品和宠物
-Haushalt, Technik & Freizeit|Household, tech & leisure|Дом, техника и досуг|Casa, tecnologia e lazer|Huishouden, techniek & vrije tijd|Maison, technique et loisirs|Casa, tecnologia e tempo libero|Hogar, tecnología y ocio|Dom, technika i wolny czas|Дім, техніка та дозвілля|家居、科技和休闲
+Snacks & Süßwaren|Snacks & sweets|Снеки и сладости|Snacks e doces|Snacks & snoep|Snacks et confiseries|Snack e dolci|Snacks y dulces|Przekąski i słodycze|Снеки та солодощі|零食和甜食
+Getreideprodukte|Grain products|Зерновые продукты|Produtos de cereais|Graanproducten|Produits céréaliers|Prodotti a base di cereali|Productos de cereales|Produkty zbożowe|Зернові продукти|谷物制品
+Zutaten & Gewürze|Ingredients & spices|Ингредиенты и специи|Ingredientes e especiarias|Ingrediënten & kruiden|Ingrédients et épices|Ingredienti e spezie|Ingredientes y especias|Składniki i przyprawy|Інгредієнти та спеції|配料和香料
+Pflege & Gesundheit|Care & health|Уход и здоровье|Cuidados e saúde|Verzorging & gezondheid|Soins et santé|Cura e salute|Cuidado y salud|Pielęgnacja i zdrowie|Догляд та здоров'я|护理与健康
+Baumarkt & Garten|DIY & garden|Стройматериалы и сад|Bricolagem e jardim|Bouwmarkt & tuin|Bricolage et jardin|Fai da te e giardino|Bricolaje y jardín|Majsterkowanie i ogród|Будівництво та сад|建材和园艺
 Saison|Seasonal|Сезонное|Sazonal|Seizoen|Saison|Stagionale|De temporada|Sezonowe|Сезонне|应季商品
 Mit Produkt koppeln|Link to product|Привязать к продукту|Associar a um produto|Aan product koppelen|Associer à un produit|Collega a un prodotto|Vincular a un producto|Powiąż z produktem|Прив'язати до продукту|关联到产品
 Gekoppelt – mit weiterem Produkt koppeln|Linked – link to another product|Уже привязано – привязать к другому продукту|Associada – associar a outro produto|Gekoppeld – aan nog een product koppelen|Associée – associer à un autre produit|Collegata – collega a un altro prodotto|Vinculada – vincular a otro producto|Powiązana – powiąż z kolejnym produktem|Прив'язано – прив'язати до іншого продукту|已关联 – 关联到另一个产品
@@ -40,3 +41,12 @@ Preis aufsteigend|Price ascending|Цена по возрастанию|Preço cr
 Preis absteigend|Price descending|Цена по убыванию|Preço decrescente|Prijs aflopend|Prix décroissant|Prezzo decrescente|Precio descendente|Cena malejąco|Ціна за спаданням|价格从高到低
 Highlights zuerst|Highlights first|Сначала хиты недели|Destaques primeiro|Hoogtepunten eerst|Temps forts d'abord|In evidenza per primi|Destacados primero|Hity tygodnia najpierw|Спочатку хіти тижня|精选优先
 In allen gewählten Märkten|In all chosen markets|Во всех выбранных магазинах|Em todas as lojas escolhidas|In alle gekozen winkels|Dans tous les magasins choisis|In tutti i negozi scelti|En todas las tiendas elegidas|We wszystkich wybranych sklepach|В усіх вибраних магазинах|所有已选商店
+Rubriken sortieren|Sort categories|Сортировка категорий|Ordenar categorias|Rubrieken sorteren|Trier les rubriques|Ordina le categorie|Ordenar categorías|Sortuj kategorie|Сортування категорій|排序类别
+Standardreihenfolge|Default order|Порядок по умолчанию|Ordem padrão|Standaardvolgorde|Ordre par défaut|Ordine predefinito|Orden predeterminado|Kolejność domyślna|Порядок за замовчуванням|默认顺序
+Nach oben|Move up|Вверх|Mover para cima|Omhoog|Monter|Sposta su|Subir|W górę|Вгору|上移
+Nach unten|Move down|Вниз|Mover para baixo|Omlaag|Descendre|Sposta giù|Bajar|W dół|Вниз|下移
+Als Standard speichern|Save as default|Сохранить как стандарт|Guardar como padrão|Opslaan als standaard|Enregistrer par défaut|Salva come predefinito|Guardar como predeterminado|Zapisz jako domyślne|Зберегти як типове|保存为默认
+Standard zurücksetzen|Reset default|Сбросить стандарт|Repor padrão|Standaard herstellen|Réinitialiser le défaut|Ripristina predefinito|Restablecer predeterminado|Zresetuj domyślne|Скинути типове|重置默认
+Als Standard gespeichert|Saved as default|Сохранено как стандарт|Guardado como padrão|Opgeslagen als standaard|Enregistré par défaut|Salvato come predefinito|Guardado como predeterminado|Zapisano jako domyślne|Збережено як типове|已保存为默认
+Standard zurückgesetzt|Default reset|Стандарт сброшен|Padrão reposto|Standaard hersteld|Défaut réinitialisé|Predefinito ripristinato|Predeterminado restablecido|Zresetowano domyślne|Типове скинуто|默认已重置
+Überall suchen|Search everywhere|Искать везде|Pesquisar em todo o lado|Overal zoeken|Rechercher partout|Cerca ovunque|Buscar en todas partes|Szukaj wszędzie|Шукати всюди|全部搜索

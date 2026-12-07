@@ -305,6 +305,14 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 
 ## Changelog
 ### **WORK IN PROGRESS**
+- New: save the offer filters (stores, food/non-food, sorting) as your default; the switch "Search everywhere" ignores the filters while searching and is saved with it
+- Fixed: the cart button in "All offers" takes the item off the shopping list again on a second tap
+- Changed: saving and booking are faster (offer matching is kept, no data reload while waiting for the answer)
+- Fixed: creating a group from a suggestion sometimes failed, it is one command now
+- Changed: group suggestions ignore size words like "Mini"
+- New: brand split from the product name also for REWE offers (known brands, brands of the offers and of your products)
+- Changed: categories in "All offers" like Bring! (same names and order), new ones for grain products, pet supplies, DIY & garden
+- New: sort the categories in "All offers" yourself, with a reset to the default order
 - New: market names in the offer lists
 - New: tapping the active tab scrolls to the top
 - Fixed: labels for 14-digit barcodes
