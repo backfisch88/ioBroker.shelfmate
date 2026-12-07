@@ -9,8 +9,6 @@
 
 **ShelfMate – your pantry at a glance.**
 
-> **Work in progress:** I am still building ShelfMate. Things change often and not everything works perfectly yet.
-
 ShelfMate is a pantry manager for ioBroker. It tells you at any time which food you have at home, where it is stored and what needs to be bought again.
 
 Scan products by barcode, manage them on shelves and in cupboards, and put them on your shopping list automatically when needed. Minimum stock, best-before dates and consumption are taken into account as well.
@@ -306,7 +304,7 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### 0.7.3 (2026-12-07)
+### **WORK IN PROGRESS**
 - New: market names in the offer lists
 - New: tapping the active tab scrolls to the top
 - Fixed: labels for 14-digit barcodes

@@ -6,8 +6,6 @@
 
 **ShelfMate – deine Vorräte im Blick.**
 
-> **Work in progress:** Ich baue ShelfMate noch aus. Vieles ändert sich häufig und nicht alles funktioniert schon perfekt.
-
 ShelfMate ist ein Vorratsmanager für ioBroker. Damit weißt du jederzeit, welche Lebensmittel du zu Hause hast, wo sie liegen und was nachgekauft werden muss.
 
 Produkte lassen sich per Barcode scannen, in Regalen oder Schränken verwalten und bei Bedarf automatisch auf die Einkaufsliste setzen. Auch Mindestbestände, Haltbarkeitsdaten und der Verbrauch werden berücksichtigt.
