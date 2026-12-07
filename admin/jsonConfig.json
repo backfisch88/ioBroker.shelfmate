@@ -168,12 +168,8 @@
                     "label": "modeScript"
                 },
                 {
-                    "value": "bring",
-                    "label": "modeBring"
-                },
-                {
-                    "value": "bringSpecial",
-                    "label": "modeBringSpecial"
+                    "value": "bringDirect",
+                    "label": "modeBringDirect"
                 }
             ],
             "newLine": true,
@@ -219,13 +215,51 @@
             "lg": 8,
             "xl": 8
         },
-        "bringListId": {
+        "bringMail": {
+            "type": "text",
+            "label": "bringMail",
+            "help": "bringMailHelp",
+            "hidden": "data.shoppingMode !== 'bringDirect'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "bringPassword": {
+            "type": "password",
+            "label": "bringPassword",
+            "help": "bringPasswordHelp",
+            "hidden": "data.shoppingMode !== 'bringDirect'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "bringDirectList": {
             "type": "selectSendTo",
             "command": "getBringLists",
+            "jsonData": "{\"mail\":\"${data.bringMail}\",\"password\":\"${data.bringPassword}\"}",
+            "alsoDependsOn": ["bringMail", "bringPassword"],
             "manual": true,
-            "label": "bringListId",
-            "help": "bringListIdHelp",
-            "hidden": "data.shoppingMode !== 'bring' && data.shoppingMode !== 'bringSpecial'",
+            "label": "bringDirectList",
+            "help": "bringDirectListHelp",
+            "hidden": "data.shoppingMode !== 'bringDirect'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "bringMerge": {
+            "type": "checkbox",
+            "label": "bringMerge",
+            "help": "bringMergeHelp",
+            "hidden": "data.shoppingMode !== 'bringDirect'",
             "newLine": true,
             "xs": 12,
             "sm": 12,
@@ -245,6 +279,54 @@
             "lg": 8,
             "xl": 8
         },
+        "listCatalog": {
+            "type": "checkbox",
+            "label": "listCatalog",
+            "help": "listCatalogHelp",
+            "hidden": "data.shoppingMode === 'off'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "listCatalogRest": {
+            "type": "checkbox",
+            "label": "listCatalogRest",
+            "help": "listCatalogRestHelp",
+            "hidden": "data.shoppingMode === 'off'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "listCatalogProducts": {
+            "type": "checkbox",
+            "label": "listCatalogProducts",
+            "help": "listCatalogProductsHelp",
+            "hidden": "data.shoppingMode === 'off'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "listSplitBrand": {
+            "type": "checkbox",
+            "label": "listSplitBrand",
+            "help": "listSplitBrandHelp",
+            "hidden": "data.shoppingMode === 'off'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
         "webLookup": {
             "type": "checkbox",
             "label": "webLookup",
@@ -256,35 +338,23 @@
             "lg": 8,
             "xl": 8
         },
-        "eanSearchToken": {
-            "type": "password",
-            "label": "eanSearchToken",
-            "help": "eanSearchTokenHelp",
-            "hidden": "data.webLookup === false",
-            "newLine": true,
-            "xs": 12,
-            "sm": 12,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
-        "openGtinKey": {
-            "type": "password",
-            "label": "openGtinKey",
-            "help": "openGtinKeyHelp",
-            "hidden": "data.webLookup === false",
-            "newLine": true,
-            "xs": 12,
-            "sm": 12,
-            "md": 6,
-            "lg": 4,
-            "xl": 4
-        },
         "shoppingQuantity": {
             "type": "checkbox",
             "label": "shoppingQuantity",
             "help": "shoppingQuantityHelp",
-            "hidden": "data.shoppingMode !== 'bringSpecial' && data.shoppingMode !== 'script'",
+            "hidden": "data.shoppingMode !== 'bringDirect' && data.shoppingMode !== 'script'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+        "scriptNotes": {
+            "type": "checkbox",
+            "label": "scriptNotes",
+            "help": "scriptNotesHelp",
+            "hidden": "data.shoppingMode !== 'script'",
             "newLine": true,
             "xs": 12,
             "sm": 12,
@@ -635,7 +705,6 @@
             "lg": 8,
             "xl": 8
         },
-
         "offersFetchEdeka": {
             "type": "checkbox",
             "label": "offersFetchEdeka",
@@ -1000,19 +1069,7 @@
             "type": "checkbox",
             "label": "offersBringImages",
             "help": "offersBringImagesHelp",
-            "hidden": "(!(data.offersWrite && data.offersPreview) && !data.offersFetchKaufland && !data.offersFetchRewe && !data.offersFetchLidl && !data.offersFetchEdeka) || (data.shoppingMode !== 'bring' && data.shoppingMode !== 'bringSpecial')",
-            "newLine": true,
-            "xs": 12,
-            "sm": 12,
-            "md": 12,
-            "lg": 8,
-            "xl": 8
-        },
-        "offersImageDir": {
-            "type": "text",
-            "label": "offersImageDir",
-            "help": "offersImageDirHelp",
-            "hidden": "(!(data.offersWrite && data.offersPreview) && !data.offersFetchKaufland && !data.offersFetchRewe && !data.offersFetchLidl && !data.offersFetchEdeka) || !data.offersBringImages || (data.shoppingMode !== 'bring' && data.shoppingMode !== 'bringSpecial')",
+            "hidden": "(!(data.offersWrite && data.offersPreview) && !data.offersFetchKaufland && !data.offersFetchRewe && !data.offersFetchLidl && !data.offersFetchEdeka) || (data.shoppingMode !== 'bringDirect' && data.shoppingMode !== 'script')",
             "newLine": true,
             "xs": 12,
             "sm": 12,

@@ -8,11 +8,14 @@ const { WebServer } = require('@iobroker/webserver');
 const { createCertificate, NAMES } = require('./lib/cert');
 const { Inventory, clean } = require('./lib/core');
 const { Shopping } = require('./lib/shopping');
+const { BringDirect } = require('./lib/bringDirect');
+const { loadCatalog } = require('./lib/bringCatalog');
 const { Offers, offerForList } = require('./lib/offers');
+const { prepareBytes } = require('./lib/offerImage');
 const { OfferFetcher } = require('./lib/offerFetch');
 const { OfferBring } = require('./lib/offerBring');
 const { SectionCache } = require('./lib/snapshotCache');
-const { norm: offerNorm, offerParts } = require('./lib/offerNote');
+const { norm: offerNorm, offerParts, composeNote } = require('./lib/offerNote');
 const { parseItems, checkItems } = require('./lib/pantryCheck');
 const { texts } = require('./lib/i18n');
 const {
@@ -213,6 +216,8 @@ class Shelfmate extends utils.Adapter {
         for (const id of this.shopping.subscriptions()) {
             await this.subscribeForeignStatesAsync(id);
         }
+        // mode "Bring! directly": the list is read from Bring! and the app is told when it changes
+        this.shopping.start(items => this.web?.broadcast('bring', items));
         // offer scripts: reading their saved offers and writing the searches, each only when switched on
         this.fetcher = new OfferFetcher(this, () => this.offersChanged());
         await this.fetcher.createObjects();
@@ -230,6 +235,7 @@ class Shelfmate extends utils.Adapter {
             this.offers.scheduleSync(() => this.inv.data.products);
         }
         await this.initOfferBring();
+        this.loadBringCatalog().catch(e => this.log.warn(`Bring! catalog: ${e.message}`));
         await this.fetcher.start();
         await this.subscribeStatesAsync('shopping.addItem');
         await this.subscribeStatesAsync('check.request');
@@ -355,6 +361,13 @@ class Shelfmate extends utils.Adapter {
             [
                 'shopping.offerLedger',
                 'Items with offers that ShelfMate put on the Bring! list (JSON)',
+                'string',
+                'json',
+                false,
+            ],
+            [
+                'shopping.bringCatalog',
+                'Item names of the Bring! catalog (JSON, kept for a week)',
                 'string',
                 'json',
                 false,
@@ -527,6 +540,10 @@ class Shelfmate extends utils.Adapter {
                 dateFormat: ['dmy', 'slash', 'iso'].includes(this.config.dateFormat) ? this.config.dateFormat : 'dmy',
                 inventoryDays: this.inventoryDays(),
                 listByGroup: this.config.listByGroup !== false,
+                bringCatalog: this.config.listCatalog !== false ? this.catalogNames || [] : [],
+                listCatalogRest: this.config.listCatalogRest !== false,
+                listCatalogProducts: this.config.listCatalogProducts !== false,
+                listSplitBrand: this.config.listSplitBrand !== false,
                 webLookup: this.config.webLookup !== false,
                 // the search field is there when the offers are read (built-in shops or saved offers) or the rules are written
                 offerSearch: !!this.offers && (this.offers.targets.length > 0 || this.offers.previewSources.length > 0),
@@ -593,8 +610,6 @@ class Shelfmate extends utils.Adapter {
         try {
             // medicines are asked for by their PZN, the shops do not know the barcode number
             r = await webLookup(codes.pznOfNtin(ean) || ean, {
-                eanSearchToken: this.config.eanSearchToken ? String(this.config.eanSearchToken) : '',
-                openGtinKey: this.config.openGtinKey ? String(this.config.openGtinKey) : '',
                 dmOnly: !!cmd.dmOnly,
                 dmDeep: !!cmd.dmDeep,
                 lang,
@@ -850,6 +865,10 @@ class Shelfmate extends utils.Adapter {
             // puts an offer of the list "All offers" on the shopping list with shop and price
             return this.listOffer(cmd);
         }
+        if (cmd && cmd.action === 'unlistOffer') {
+            // takes an offer of the list "All offers" from the shopping list, other parts of the item stay
+            return this.unlistOffer(cmd);
+        }
         if (cmd && cmd.action === 'listProduct') {
             // puts a product on the shopping list with name, note and offers; the stock does not change
             return this.listProduct(cmd);
@@ -968,7 +987,8 @@ class Shelfmate extends utils.Adapter {
         }
         if (target) {
             try {
-                const added = await this.shopping?.add(withQty ? `${target}, ${qty}` : target);
+                const notes = this.inv.notesForListName(target);
+                const added = await this.shopping?.add([target, ...(withQty ? [qty] : []), ...notes].join(', '));
                 if (added && added.added) {
                     this.log.info(`Minimum stock reached - "${added.name}" added to the shopping list`);
                 }
@@ -1082,6 +1102,38 @@ class Shelfmate extends utils.Adapter {
     }
 
     /**
+     * Script mode: the item goes to the script as text and as JSON (data point shopping.lastItem) with the note, the
+     * labels (discounted, urgent), the offers and the link of the picture, the same that Bring! gets. The script does
+     * the rest.
+     *
+     * @param {string} name list name
+     * @param {string[]} personal notes of the user
+     * @param {object[]} offers offers of the item
+     * @param {string} day today (YYYY-MM-DD)
+     * @param {string} picture link of the picture of the offer
+     * @returns {Promise<{ ok: boolean, added?: boolean, error?: string }>} result
+     */
+    async scriptPut(name, personal, offers, day, picture) {
+        const r = composeNote('', personal, offers, day);
+        const text = [name, r.note.replace(/(\d),(\d)/g, '$1.$2')].filter(Boolean).join(', ');
+        const compact = offers.map(o => ({
+            store: o.store,
+            product: o.product,
+            price: o.price,
+            from: o.from,
+            until: o.until,
+            upcoming: !!o.upcoming,
+            limited: !!o.limited,
+        }));
+        return await this.shopping.add(text, {
+            note: r.note,
+            labels: { discounted: r.discounted, urgent: !!r.deal },
+            offers: compact,
+            image: this.config.offersBringImages !== false ? picture : '',
+        });
+    }
+
+    /**
      * The app puts an offer on the list: the name of the offer, shop and price in the note, marked as an offer.
      *
      * @param {{ id?: string, offer?: object }} cmd command
@@ -1093,31 +1145,96 @@ class Shelfmate extends utils.Adapter {
         if (!offer || !this.shopping) {
             return { id, ok: false, error: 'Offer not found' };
         }
-        // "K-PURLAND Hähnchen »Pollo Fino«": the name goes on the list, brand and label into the note
-        const split = splitOfferName(offer.product, offer.brand, [
-            ...Object.values(this.inv.data.products).map(p => p.brand),
-            ...(this.offers ? this.offers.brands() : []),
-        ]);
-        const oneLine = t =>
-            String(t)
-                .replace(/[,;\n]+/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-        const name = oneLine(split.name).slice(0, 80);
-        const personal = split.note ? [oneLine(split.note).slice(0, 60)] : [];
+        // the app knows the picture by an id: the picture link is taken over for Bring!
+        const picture = offer.pic && this.offers ? this.offers.pictureUrl(offer.pic) : '';
+        delete offer.pic;
+        if (picture) {
+            offer.image = picture;
+        }
+        const { name, personal } = this.offerListParts(offer);
         const d = new Date();
         const p = n => String(n).padStart(2, '0');
         const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
         try {
             if (this.offerBring && (await this.offerBring.supported())) {
-                const r = await this.offerBring.put({ name, personal, offers: [offer], today: day });
+                const r = await this.offerBring.put({ name, personal, offers: [offer], today: day, listed: true });
                 return r.ok ? { id, ok: true, name, offers: true } : { id, ok: false, error: r.error };
+            }
+            if (this.shopping.mode === 'script') {
+                const out = await this.scriptPut(name, personal, [offer], day, picture);
+                return { id, ...out, name, offers: true };
             }
             const parts = offerParts([offer], day, true);
             // the list takes a comma as the end of a note: 1,29 becomes 1.29
             const notes = [...parts.current, ...parts.lead].map(t => t.replace(/(\d),(\d)/g, '$1.$2'));
             const out = await this.shopping.add([name, ...personal, ...notes].join(', '));
             return { id, ...out, name, offers: false };
+        } catch (e) {
+            this.log.warn(`Shopping list: ${e.message}`);
+            return { id, ok: false, error: e.message };
+        }
+    }
+
+    /**
+     * @param {{ product: string, brand?: string }} offer offer of the list of all offers
+     * @returns {{ name: string, personal: string[] }} the name of the item and the note it gets ("K-PURLAND Hähnchen »Pollo Fino«": the name goes on the list, brand and label into the note)
+     */
+    offerListParts(offer) {
+        const split = splitOfferName(
+            offer.product,
+            offer.brand,
+            [...Object.values(this.inv.data.products).map(p => p.brand), ...(this.offers ? this.offers.brands() : [])],
+            this.config.listCatalog !== false ? this.catalogNames : null,
+            { brand: this.config.listSplitBrand !== false, rest: this.config.listCatalogRest !== false },
+        );
+        const oneLine = t =>
+            String(t)
+                .replace(/[,;\n]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        return {
+            name: oneLine(split.name).slice(0, 80),
+            personal: split.note ? [oneLine(split.note).slice(0, 60)] : [],
+        };
+    }
+
+    /**
+     * Takes an offer of the list of all offers from the shopping list again. Other offers and products that are on the same item stay on it.
+     *
+     * @param {{ id?: string, offer?: object }} cmd command
+     * @returns {Promise<object>} result
+     */
+    async unlistOffer(cmd) {
+        const id = clean(cmd && cmd.id, 100);
+        const offer = offerForList(cmd && cmd.offer);
+        if (!offer || !this.shopping) {
+            return { id, ok: false, error: 'Offer not found' };
+        }
+        delete offer.pic;
+        const { name, personal } = this.offerListParts(offer);
+        try {
+            if (this.offerBring && (await this.offerBring.supported())) {
+                const d = new Date();
+                const p = n => String(n).padStart(2, '0');
+                const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+                const snap = this.offers ? this.offers.snapshot(this.inv.data.products) : null;
+                const found = snap && this.describeList(snap)(name);
+                const r = await this.offerBring.takeOffer({
+                    name,
+                    personal,
+                    offer,
+                    base: found ? found.offers : [],
+                    today: day,
+                });
+                if (!r.ok) {
+                    return { id, ok: false, error: r.error };
+                }
+                if (r.action === 'part') {
+                    return { id, ok: true, removed: false, partial: true, name };
+                }
+            }
+            const r = await this.removeFromList([...new Set([name, offer.product].filter(Boolean))]);
+            return { id, ...r, name };
         } catch (e) {
             this.log.warn(`Shopping list: ${e.message}`);
             return { id, ok: false, error: e.message };
@@ -1132,13 +1249,19 @@ class Shelfmate extends utils.Adapter {
      * @returns {Promise<{ ok: boolean, offers?: boolean, error?: string } | null>} result, null when the normal way is to be used
      */
     async putWithOffers(name, notes) {
-        if (!this.offerBring || !(await this.offerBring.supported())) {
+        const script = this.shopping && this.shopping.mode === 'script' && this.offers;
+        if (!script && (!this.offerBring || !(await this.offerBring.supported()))) {
             return null;
         }
         const snap = this.offers.snapshot(this.inv.data.products);
         const d = snap && this.describeList(snap)(name);
         if (!d || !d.offers.length) {
             return null;
+        }
+        if (script) {
+            const first = d.offers.find(o => o.pic || o.image);
+            const picture = first ? first.image || this.offers.pictureUrl(first.pic) || '' : '';
+            return await this.scriptPut(name, [...notes, ...d.personal], d.offers, snap.today, picture);
         }
         const r = await this.offerBring.put({
             name,
@@ -1166,12 +1289,55 @@ class Shelfmate extends utils.Adapter {
     }
 
     /**
+     * Passes the settings for the names on the shopping list to the inventory.
+     */
+    applyCatalog() {
+        const on = this.config.listCatalog !== false;
+        this.inv.catalog = on ? this.catalogNames || [] : [];
+        this.inv.catalogRest = this.config.listCatalogRest !== false;
+        this.inv.catalogProducts = on && this.config.listCatalogProducts !== false;
+    }
+
+    /**
+     * The names of the Bring! catalog, to name offers like Bring! does ("Hackfleisch gemischt" becomes the item
+     * "Hackfleisch" with the note "gemischt"). Read once a week, kept in a data point.
+     */
+    async loadBringCatalog() {
+        if (!this.shopping || this.shopping.mode === 'off' || this.config.listCatalog === false) {
+            return;
+        }
+        let names = [];
+        let ts = 0;
+        try {
+            const s = await this.getStateAsync('shopping.bringCatalog');
+            const v = s && s.val ? JSON.parse(String(s.val)) : null;
+            if (v && Array.isArray(v.names)) {
+                names = v.names.map(String);
+                ts = Number(v.ts) || 0;
+            }
+        } catch {
+            names = [];
+        }
+        if (!names.length || Date.now() - ts > 7 * 86400000) {
+            try {
+                names = await loadCatalog();
+                await this.setState('shopping.bringCatalog', JSON.stringify({ ts: Date.now(), names }), true);
+            } catch (e) {
+                this.log.warn(`Bring! catalog could not be read, offers keep their names: ${e.message}`);
+            }
+        }
+        this.catalogNames = names;
+        this.applyCatalog();
+        this.log.debug(`Bring! catalog: ${names.length} items`);
+    }
+
+    /**
      * Sets up the offers on the Bring! list: only with a Bring! list and saved offers.
      */
     async initOfferBring() {
         this.offerBring = null;
         const sh = this.shopping;
-        if (!sh || !sh.listBase || !this.offers || !this.offers.previewSources.length) {
+        if (!sh || !sh.direct || !this.offers || !this.offers.previewSources.length) {
             return;
         }
         let ledger = {};
@@ -1184,17 +1350,19 @@ class Shelfmate extends utils.Adapter {
         }
         this.offerBring = new OfferBring({
             base: sh.listBase,
-            io: {
-                getState: id => this.getForeignStateAsync(id),
-                exists: async id => !!(await this.getForeignObjectAsync(id)),
-                setState: (id, val) => this.setForeignStateAsync(id, { val, ack: false }).then(() => undefined),
-                sleep: ms => sh.sleep(ms),
+            io: { ...sh.direct.io(sh.listBase).io, sleep: ms => sh.sleep(ms) },
+            // the picture goes to Bring! as it is, no file and no folder
+            prepareImage: async (name, url) => {
+                const p = await prepareBytes(url);
+                return {
+                    command: { name, imageBase64: p.bytes.toString('base64'), overwrite: true },
+                    cleanup: async () => {},
+                };
             },
             log: (level, msg) => this.log[level](msg),
             ledger,
             saveLedger: () => this.setState('shopping.offerLedger', JSON.stringify(ledger), true).then(() => undefined),
             images: this.config.offersBringImages !== false,
-            imageDir: String(this.config.offersImageDir || '').trim() || '/home/pi/Rewe/bring-images',
             idle: () => (sh.special ? sh.special.idle() : Promise.resolve()),
         });
         // offers change during the day: bring the notes of the items on the list up to date
@@ -1279,6 +1447,7 @@ class Shelfmate extends utils.Adapter {
         this.inv.autoDate = fromApp ? mode === 'always' : mode !== 'off';
         this.inv.autoScope = this.config.autoShelfScope === 'dry' ? 'dry' : 'all';
         this.inv.listByGroup = this.config.listByGroup !== false;
+        this.applyCatalog();
         this.inv.freezeDefault = this.freezeDefaultDays();
     }
 
@@ -1769,6 +1938,10 @@ class Shelfmate extends utils.Adapter {
             this.sendTo(obj.from, obj.command, list, obj.callback);
             return;
         }
+        if (obj && obj.command === 'getBringLists' && obj.callback) {
+            this.sendTo(obj.from, obj.command, await this.bringLists(obj.message), obj.callback);
+            return;
+        }
         if (obj && obj.command === 'getLocations' && obj.callback) {
             const list = Object.values(this.inv.data.locations || {}).map(l => ({
                 label: l.group ? `${l.group} · ${l.name}` : l.name,
@@ -1781,26 +1954,40 @@ class Shelfmate extends utils.Adapter {
             this.sendTo(obj.from, obj.command, listDevices(), obj.callback);
             return;
         }
-        if (!obj || obj.command !== 'getBringLists' || !obj.callback) {
-            return;
+    }
+
+    /**
+     * The lists of a Bring! account for the drop-down in the settings. The e-mail and password that are typed in
+     * the settings are tried first (they may not be saved yet), then the saved ones.
+     *
+     * @param {unknown} msg message of the settings page
+     * @returns {Promise<{ label: string, value: string }[]>} lists
+     */
+    async bringLists(msg) {
+        const m = msg && typeof msg === 'object' ? msg : {};
+        const typed = { mail: String(m.mail || '').trim(), password: String(m.password || '') };
+        const saved = {
+            mail: String(this.config.bringMail || '').trim(),
+            password: String(this.config.bringPassword || ''),
+        };
+        const tries = [typed, saved].filter(
+            (t, i) => t.mail && t.password && (i === 0 || t.password !== typed.password),
+        );
+        let lastError = '';
+        for (const t of tries) {
+            try {
+                const bring = new BringDirect({ ...t, list: '', log: () => {} });
+                return (await bring.lists())
+                    .filter(l => l && l.name)
+                    .map(l => ({ label: String(l.name), value: String(l.name) }));
+            } catch (e) {
+                lastError = e.message;
+            }
         }
-        let lists = [];
-        try {
-            const view = await this.getObjectViewAsync('system', 'channel', {
-                startkey: 'bring.',
-                endkey: 'bring.\u9999',
-            });
-            lists = (view.rows || [])
-                .filter(r => /^bring\.\d+\.[^.]+$/.test(r.id) && !r.id.endsWith('.info'))
-                .map(r => {
-                    const n = r.value && r.value.common && r.value.common.name;
-                    const name = typeof n === 'object' ? n.en || Object.values(n)[0] : n;
-                    return { label: name ? `${name} (${r.id})` : r.id, value: r.id };
-                });
-        } catch (e) {
-            this.log.warn(`Could not read the Bring! lists: ${e.message}`);
+        if (lastError) {
+            this.log.warn(`Could not read the Bring! lists: ${lastError}`);
         }
-        this.sendTo(obj.from, obj.command, lists, obj.callback);
+        return [];
     }
 
     /**

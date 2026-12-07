@@ -32,12 +32,16 @@ function get(port, urlPath) {
 // Run integration tests - See https://github.com/ioBroker/testing for a detailed explanation and further options
 tests.integration(path.join(__dirname, '..'), {
     defineAdditionalTests({ suite }) {
-        suite('ShelfMate Bring! special mode', getHarness => {
-            it('lists Bring! lists and writes a reorder item to saveItem', async function () {
+        suite('ShelfMate shopping list script mode', getHarness => {
+            it('writes a reorder item to the add state and removes it again', async function () {
                 this.timeout(90000);
                 const harness = getHarness();
                 const list = 'bring.0.testliste';
-                await harness.objects.setObjectAsync(list, { type: 'channel', common: { name: 'Testliste' }, native: {} });
+                await harness.objects.setObjectAsync(list, {
+                    type: 'channel',
+                    common: { name: 'Testliste' },
+                    native: {},
+                });
                 for (const s of ['content', 'saveItem', 'removeItem']) {
                     await harness.objects.setObjectAsync(`${list}.${s}`, {
                         type: 'state',
@@ -47,7 +51,14 @@ tests.integration(path.join(__dirname, '..'), {
                 }
                 await harness.states.setStateAsync(`${list}.content`, { val: '[]', ack: true });
                 await harness.changeAdapterConfig('shelfmate', {
-                    native: { port: 18121, shoppingMode: 'bringSpecial', bringListId: list, removeOnRestock: true },
+                    native: {
+                        port: 18121,
+                        shoppingMode: 'script',
+                        shoppingAddItemId: `${list}.saveItem`,
+                        shoppingContentId: `${list}.content`,
+                        shoppingRemoveItemId: `${list}.removeItem`,
+                        removeOnRestock: true,
+                    },
                 });
                 await harness.startAdapterAndWait();
                 let page;
@@ -61,10 +72,6 @@ tests.integration(path.join(__dirname, '..'), {
                 }
                 if (!page) {
                     throw new Error('Web server did not start');
-                }
-                const lists = await new Promise(resolve => harness.sendTo('shelfmate.0', 'getBringLists', {}, resolve));
-                if (!Array.isArray(lists) || !lists.some(l => l.value === list)) {
-                    throw new Error(`Bring! list not offered: ${JSON.stringify(lists)}`);
                 }
                 const loc = await post(18121, '/api/command', {
                     id: 'b1',
@@ -155,7 +162,9 @@ tests.integration(path.join(__dirname, '..'), {
                 };
                 const stock = async () => {
                     const snap = JSON.parse((await get(18122, '/api/snapshot')).body);
-                    return Number(((snap.inventory || snap.data?.inventory || {})[prod.productId] || {})[loc.locationId] || 0);
+                    return Number(
+                        ((snap.inventory || snap.data?.inventory || {})[prod.productId] || {})[loc.locationId] || 0,
+                    );
                 };
                 await scan('4000000000017');
                 await scan('Home\nShelf');
@@ -222,7 +231,13 @@ tests.integration(path.join(__dirname, '..'), {
                 const imp = await post(18120, '/api/command', {
                     id: 't2',
                     action: 'importData',
-                    data: { products: { a1: { name: 'Importreis' } }, locations: {}, inventory: {}, history: [], areas: [] },
+                    data: {
+                        products: { a1: { name: 'Importreis' } },
+                        locations: {},
+                        inventory: {},
+                        history: [],
+                        areas: [],
+                    },
                 });
                 if (!imp.ok) {
                     throw new Error(`Import failed: ${imp.error}`);

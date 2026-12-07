@@ -221,7 +221,7 @@ Im Produkteditor findest du ganz unten den Knopf Von Open Food Facts neu laden. 
 
 Legst du ein Produkt selbst an (Aufgaben → Neues Produkt anlegen) und gibst oben den Barcode ein, erscheint der Knopf Produktdaten suchen. Er fragt alle Quellen wie beim Scannen, in der Reihenfolge aus den Adapter-Einstellungen (Open Food Facts und die Schwester-Datenbanken, dm, die Buchkataloge, die Apotheken-Shops), und geht erst zuletzt ins Web.
 
-Kennt keine dieser Datenbanken einen Barcode, ist das Produkt neu und steht unter Aufgaben → Neue Produkte bearbeiten. Weil die Datenbanken dafür schon gefragt wurden, sucht der Knopf Im Web suchen im Editor dieses Produkts nur noch im Web. Er geht der Reihe nach vor und hört beim ersten sicheren Treffer auf: Zuerst fragt er den offiziellen MCP-Dienst von dm (kostenlos, ohne Schlüssel) nach Name, Marke und Bildern. Danach folgen die Barcode-Datenbanken ean-suche.net (kostenlos, höchstens 50 Abfragen pro Stunde, liefert auch das Bild der Produktseite), ean-search.org und, wenn ein Schlüssel eingetragen ist, Open EAN (opengtindb.org). Die Webseite von ean-search.org sperrt nach wenigen Abfragen; mit einem kostenlosen Token in den Adapter-Einstellungen nutzt ShelfMate stattdessen deren offizielle Schnittstelle, und zwar zuerst. Zuletzt sucht er den Barcode im Web, so wie ich es von Hand tun würde: bei DuckDuckGo und Bing mit `ean "<Barcode>" <Land>`, wobei das Land aus der Vorsilbe des Barcodes folgt (400–440 ist Deutschland), danach nur mit der Nummer. Ein Treffer auf rossmann.de zählt, wenn seine Adresse mit dem Barcode endet, da Rossmann seine Seiten für Skripte sperrt; der Name kommt dann aus dem Suchergebnis. Seiten anderer Länder (zum Beispiel polnische Shops derselben Marke) ignoriert er. Kennen die Quellen nur den Namen, sucht er Bilder dazu in der Bildersuche von DuckDuckGo und Bing, hier nur Treffer, deren Titel mindestens zwei Wörter des Produktnamens enthält. Die Quelle steht in der Meldung, und die Angaben solltest du vor dem Speichern prüfen. Ein Treffer der Websuche zählt nur, wenn die Seite oder das Suchergebnis den Barcode wirklich zeigt; sonst bleibt das Produkt unverändert. Unter dem Knopf steht eine graue Zeile, welche Schritte gelaufen sind. Das läuft nie von selbst, nur auf Knopfdruck, und es wird nur der Barcode gesendet. Nur ein Bild suchst du mit Bilder suchen neben dem Bild: Das fragt zuerst die offenen Datenbanken und nur wenn dort nichts ist, das Web. Bei einem Produkt, dessen Daten nicht aus so einer Datenbank stammen, sucht Daten im Web aktualisieren ganz unten im Editor noch einmal und füllt die Felder (gespeichert wird erst mit Speichern). Findet eine Suche nichts, steht unter Technische Details ganz unten ein kurzes Protokoll, das du für einen Fehlerbericht kopieren kannst. Liegen mehrere neue Produkte unter Aufgaben → Neue Produkte bearbeiten, sucht Alle im Web suchen sie nacheinander, mit Fortschrittsanzeige. Danach zeigt eine Übersicht alle Treffer mit Name, Marke, Größe, Bild und Quelle. Haken bei falschen Treffern entfernen und Ausgewählte übernehmen tippen. Nur die angehakten Produkte werden gespeichert, die anderen bleiben unverändert in der Liste. In den Adapter-Einstellungen lässt sich die Websuche abschalten.
+Kennt keine dieser Datenbanken einen Barcode, ist das Produkt neu und steht unter Aufgaben → Neue Produkte bearbeiten. Weil die Datenbanken dafür schon gefragt wurden, sucht der Knopf Im Web suchen im Editor dieses Produkts nur noch im Web. Er geht der Reihe nach vor und hört beim ersten sicheren Treffer auf: Zuerst fragt er den offiziellen MCP-Dienst von dm (kostenlos, ohne Schlüssel) nach Name, Marke und Bildern. Danach folgen die Barcode-Datenbanken ean-suche.net (kostenlos, höchstens 50 Abfragen pro Stunde, liefert auch das Bild der Produktseite), ean-search.org (die Webseite sperrt nach wenigen Abfragen). Zuletzt sucht er den Barcode im Web, so wie ich es von Hand tun würde: bei DuckDuckGo und Bing mit `ean "<Barcode>" <Land>`, wobei das Land aus der Vorsilbe des Barcodes folgt (400–440 ist Deutschland), danach nur mit der Nummer. Ein Treffer auf rossmann.de zählt, wenn seine Adresse mit dem Barcode endet, da Rossmann seine Seiten für Skripte sperrt; der Name kommt dann aus dem Suchergebnis. Seiten anderer Länder (zum Beispiel polnische Shops derselben Marke) ignoriert er. Kennen die Quellen nur den Namen, sucht er Bilder dazu in der Bildersuche von DuckDuckGo und Bing, hier nur Treffer, deren Titel mindestens zwei Wörter des Produktnamens enthält. Die Quelle steht in der Meldung, und die Angaben solltest du vor dem Speichern prüfen. Ein Treffer der Websuche zählt nur, wenn die Seite oder das Suchergebnis den Barcode wirklich zeigt; sonst bleibt das Produkt unverändert. Unter dem Knopf steht eine graue Zeile, welche Schritte gelaufen sind. Das läuft nie von selbst, nur auf Knopfdruck, und es wird nur der Barcode gesendet. Nur ein Bild suchst du mit Bilder suchen neben dem Bild: Das fragt zuerst die offenen Datenbanken und nur wenn dort nichts ist, das Web. Bei einem Produkt, dessen Daten nicht aus so einer Datenbank stammen, sucht Daten im Web aktualisieren ganz unten im Editor noch einmal und füllt die Felder (gespeichert wird erst mit Speichern). Findet eine Suche nichts, steht unter Technische Details ganz unten ein kurzes Protokoll, das du für einen Fehlerbericht kopieren kannst. Liegen mehrere neue Produkte unter Aufgaben → Neue Produkte bearbeiten, sucht Alle im Web suchen sie nacheinander, mit Fortschrittsanzeige. Danach zeigt eine Übersicht alle Treffer mit Name, Marke, Größe, Bild und Quelle. Haken bei falschen Treffern entfernen und Ausgewählte übernehmen tippen. Nur die angehakten Produkte werden gespeichert, die anderen bleiben unverändert in der Liste. In den Adapter-Einstellungen lässt sich die Websuche abschalten.
 
 Dabei werden folgende Angaben aktualisiert:
 
@@ -453,10 +453,10 @@ Die Auswahl bleibt erhalten, wenn du die Suche änderst. So kannst du Produkte a
 
 ### Fehlende Menge schreiben
 
-Mit der Option „Fehlende Menge auf die Liste schreiben“ (Bring! Spezial und Skript-Modus) schreibt ShelfMate auch, wie viele fehlen. Beispiel: Mindestbestand 5 bei Mehl.
+Mit der Option „Fehlende Menge auf die Liste schreiben“ (Bring! mit „Mengen addieren“ und Skript-Modus) schreibt ShelfMate auch, wie viele fehlen. Beispiel: Mindestbestand 5 bei Mehl.
 
 - Der Bestand fällt auf 5: Die Liste bekommt `Mehl, 1`.
-- Der Bestand fällt weiter auf 3: Es wird nur die Differenz ergänzt. Bei Bring! Spezial wird daraus `Mehl, 3`. Im Skript-Modus bekommt dein Skript `Mehl, 2` und addiert die Menge selbst.
+- Der Bestand fällt weiter auf 3: Es wird nur die Differenz ergänzt. Bei Bring! mit „Mengen addieren“ wird daraus `Mehl, 3`. Im Skript-Modus bekommt dein Skript `Mehl, 2` und addiert die Menge selbst.
 - Der Bestand fällt von 8 direkt auf 3: Die Liste bekommt `Mehl, 2`.
 
 ---
@@ -596,41 +596,30 @@ Alternativ liest dein Script den Datenpunkt `shopping.lastItem`. Darin steht der
 
 `quantity` ist eine Zahl oder `null`, `unit` ist leer, wenn keine Einheit dabei war. Der Datenpunkt wird nur im Script-Modus gefüllt.
 
+Bei einem Angebot aus dem Einkaufswagen steht in `shopping.lastItem` mehr, dasselbe wie bei Bring!: `note` (die ganze Notiz, z. B. `gemischt · REWE 2,49 €`), `labels` (`discounted`, `urgent`), `offers` (Markt, Produkt, Preis, Zeitraum) und `image` (Link zum Bild, wenn „Angebotsbild mitgeben“ an ist). Mit „Notiz an das Skript mitschicken“ lautet der Text im Hinzufügen-Datenpunkt `Name, Notiz`. Den Rest macht dein Script.
+
 Für das Entfernen von Artikeln lässt sich ein weiterer Datenpunkt festlegen. Auch dort wird der Artikelname mit `ack=false` geschrieben.
 
 Erst mit diesem Datenpunkt funktionieren das Entfernen über den Haken in der App und die automatische Entfernung nach dem Auffüllen.
 
 ### Bring!
 
-ShelfMate kann direkt mit dem Bring!-Adapter zusammenarbeiten.
+ShelfMate meldet sich direkt bei Bring! an, einen Bring!-Adapter brauchst du nicht. Du trägst in den Einstellungen deine Bring!-E-Mail und dein Bring!-Passwort ein (das Passwort wird verschlüsselt gespeichert) und optional den Namen der Liste. Ohne Listenname wird die erste Liste des Kontos genommen. Wer sich bei Bring! mit Google oder Apple anmeldet, braucht dafür ein eigenes Bring!-Passwort.
 
-Die verfügbaren Listen werden automatisch erkannt. Alternativ kannst du den Kanal manuell eintragen, beispielsweise:
+ShelfMate liest die Liste regelmäßig und trägt neue Produkte direkt ein. Abhaken und Entfernen in der App funktionieren ebenfalls.
 
-```
-bring.0.<list-id>
-```
+Zwei Häkchen bestimmen, was ShelfMate dabei macht:
 
-ShelfMate liest den Listeninhalt über `<Liste>.content` und fügt neue Produkte über `<Liste>.saveItem` hinzu.
+- **Mengen addieren:** Steht ein Artikel schon auf der Liste, ergänzt ShelfMate Menge oder Zusatz in der Notiz. Ist das Häkchen aus, kommt ein Artikel nur einmal auf die Liste, mit der Notiz, mit der er gekommen ist.
+- **Angebotsbild auf die Bring!-Liste übernehmen:** Das Bild des Angebots geht direkt an Bring!. Ein Ordner ist dafür nicht nötig.
 
-Produkte, die bereits auf der Liste stehen, werden nicht erneut eingetragen.
-
-Bei einem Eintrag mit Komma wird nur der Artikelname vor dem ersten Komma übernommen.
-
-### Bring! Spezial
-
-Dieser Modus berücksichtigt zusätzlich Mengen und Zusätze.
-
-Beispiele:
+Beispiele für „Mengen addieren“:
 
 - `Mehl` → `Mehl, 2` → `Mehl, 3`
 - `Feta, 200g` und danach `Feta, Kräuter` ergeben **einen** Eintrag: `Feta, Kräuter, 200g`. Du siehst also: ein Feta mit 200 g und ein Feta als Kräutervariante
 - Kommt noch ein `Feta, Kräuter` dazu, steht dort `Feta, Kräuter 2, 200g`
 
-Bereits vorhandene Artikel werden also nicht einfach übersprungen. Stattdessen erhöht ShelfMate die Menge oder ergänzt den Zusatz.
-
-Die Einträge werden nacheinander verarbeitet. Der nächste Artikel wird erst übertragen, wenn der Bring!-Adapter seine Liste aktualisiert hat.
-
-Das ist besonders bei der Zutaten-Prüfung hilfreich.
+Bereits vorhandene Artikel werden also nicht einfach übersprungen. Stattdessen erhöht ShelfMate die Menge oder ergänzt den Zusatz. Das ist besonders bei der Zutaten-Prüfung hilfreich.
 
 ### Datenpunkt shopping.addItem
 
@@ -640,7 +629,7 @@ Dabei wird immer der aktuell eingestellte Einkaufslisten-Modus verwendet.
 
 ### Produkte automatisch entfernen
 
-Bei Bring!, Bring! Spezial und Script mit eingerichtetem Entfernen-Datenpunkt stehen zwei unabhängige Optionen zur Verfügung:
+Bei Bring! und Script mit eingerichtetem Entfernen-Datenpunkt stehen zwei unabhängige Optionen zur Verfügung:
 
 **Von der Liste nehmen, wenn wieder aufgefüllt**
 
@@ -656,7 +645,7 @@ Ist die Funktion deaktiviert, verschwindet nur die Markierung in ShelfMate.
 
 Standardmäßig eingeschaltet.
 
-Entfernt werden nur Artikel, die tatsächlich auf der Liste stehen. Bei Bring! erfolgt die Entfernung über `<Liste>.removeItem`.
+Entfernt werden nur Artikel, die tatsächlich auf der Liste stehen. Bei Bring! wird der Artikel direkt von der Liste genommen.
 
 ---
 
@@ -735,7 +724,7 @@ Mit `check.addMissing` kannst du die fehlenden Zutaten auf die Einkaufsliste set
 
 Alternativ aktivierst du in den Adapter-Einstellungen Fehlende Zutaten auf die Einkaufsliste setzen. Dann erfolgt die Übertragung automatisch nach jeder Prüfung.
 
-Bring! Spezial berücksichtigt dabei auch Mengen und Zusätze, während die anderen Modi nur den Artikelnamen übertragen.
+Bring! mit „Mengen addieren“ berücksichtigt dabei auch Mengen und Zusätze, während der Skript-Modus nur den Artikelnamen überträgt.
 
 Um die Prüfung im Blick zu behalten, aktivierst du „Nicht eingetragene Zutaten melden“. Nach jeder Prüfung bekommst du dann über deinen Benachrichtigungs-Adapter eine Nachricht, zum Beispiel:
 
@@ -1372,7 +1361,7 @@ In „Alle Angebote“ hat jedes Angebot ebenfalls einen Einkaufswagen. Der Name
 - Die Einträge auf der Liste werden stündlich und bei neuen Angeboten aktualisiert. Deine eigene Notiz bleibt dabei erhalten.
 - Ein abgehakter Artikel kommt nie zurück: ShelfMate ändert nur Einträge, die noch auf der Liste stehen.
 
-Das ersetzt das Skript BringManager. Schalte es ab, damit nichts doppelt geschrieben wird. Voraussetzung ist der Bring-Adapter mit `saveItem` (JSON) und `saveItemImage`, Modus „Bring“ oder „Bring! Spezial“. In den Einstellungen gibt es „Angebotsbild in Bring“ und den Ordner für verkleinerte Bilder (muss der Bring-Adapter lesen dürfen).
+Das ersetzt das Skript BringManager. Schalte es ab, damit nichts doppelt geschrieben wird. Voraussetzung ist der Modus „Bring! direkt“. In den Einstellungen gibt es „Angebotsbild auf die Bring!-Liste übernehmen“.
 
 ### Vorschau
 

@@ -46,8 +46,8 @@ You use it through a web app that you open on your phone and add to the home scr
 
 - Set a minimum stock for single products or whole product groups
 - Put products on the shopping list automatically when the minimum stock is reached
-- Manage the shopping list through data points, Bring! or Bring! special
-- With Bring! special, quantities and variants are merged on the same entry instead of creating duplicates
+- Manage the shopping list through data points (script) or directly through Bring! (no Bring! adapter needed)
+- With Bring! and "Add up quantities", quantities and variants are merged on the same entry instead of creating duplicates
 - Remove products from the shopping list automatically when the stock is refilled
 - Optionally write the missing quantity on the shopping list
 - List the stock of consumables locations (for example the fridge) in data points
@@ -163,10 +163,8 @@ The most important functions can be adjusted directly in the adapter configurati
 | Create certificate | Creates a self-signed certificate for the host name and IP addresses, valid for 825 days. Restart the instance afterwards |
 | Certificates | Use certificates from ioBroker or, for example, from the acme adapter |
 | Access key | Optional protection for API access, entered once per device |
-| Shopping list | Off, script, Bring! or Bring! special |
+| Shopping list | Off, script or Bring! directly |
 | Web search for unknown products | Adds the "Search the web" button to the product editor (on by default). It only runs when tapped and only sends the barcode |
-| Token for ean-search.org | Optional free token. With it, the web search uses the official interface of ean-search.org and is not blocked after a few lookups |
-| Key for Open EAN database | Optional free query ID of opengtindb.org. With it, the web search also asks the Open EAN / GTIN database for the name |
 | Group name on the list | Grouped products go on the shopping list with the group name (default). Off: the first empty product of the group |
 | Best-before management | Off, per product or per stocking |
 | Date format | DD.MM.YYYY, DD/MM/YYYY or YYYY-MM-DD |
@@ -196,8 +194,7 @@ ShelfMate supports four modes:
 
 - **Off:** No automatic shopping list.
 - **Script:** Handed over through ioBroker data points. With the option to write the missing amount, the script receives `Name, amount` (for example `Milk, 2`); the list state may contain more fields than `name`, they are ignored. The item added last is also available as JSON in `shopping.lastItem`.
-- **Bring!:** Products are added to the Bring! shopping list.
-- **Bring! special:** Existing entries are not skipped. Quantities are counted up and variants are added (for example `Feta, Kräuter, 200g`).
+- **Bring! directly:** I log in to Bring! with e-mail and password, no Bring! adapter needed. With "Add up quantities" existing entries are not skipped: quantities are counted up and variants are added (for example `Feta, Kräuter, 200g`). Offer pictures can be switched on or off.
 
 Optionally, products are removed from the list again when the stock is refilled.
 
@@ -304,18 +301,18 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### **WORK IN PROGRESS**
-- New: save the offer filters (stores, food/non-food, sorting) as your default; the switch "Search everywhere" ignores the filters while searching and is saved with it
-- Fixed: the cart button in "All offers" takes the item off the shopping list again on a second tap
-- Changed: saving and booking are faster (offer matching is kept, no data reload while waiting for the answer)
-- Fixed: creating a group from a suggestion sometimes failed, it is one command now
-- Changed: group suggestions ignore size words like "Mini"
-- New: brand split from the product name also for REWE offers (known brands, brands of the offers and of your products)
-- Changed: categories in "All offers" like Bring! (same names and order), new ones for grain products, pet supplies, DIY & garden
-- New: sort the categories in "All offers" yourself, with a reset to the default order
-- New: market names in the offer lists
-- New: tapping the active tab scrolls to the top
-- Fixed: labels for 14-digit barcodes
+### 0.7.5 (2026-12-07)
+- New: shopping list mode "Bring! directly" (Bring! login, no Bring! adapter needed, list from a drop-down; notes, labels, pictures and quantities can be switched)
+- New: items named like the Bring! catalog, in all modes, with settings
+- New: script mode gets the same as Bring! (note, labels, offers and picture link in shopping.lastItem)
+- New: save the offer filters as default, switch "Search everywhere"
+- New: brand split also for REWE offers, categories in "All offers" like Bring! and sortable
+- New: market names in the offer lists, tapping the active tab scrolls to the top
+- Changed: the modes "Bring! adapter" and "Bring Spezial" are gone
+- Changed: faster saving and booking, group suggestions ignore size words
+- Removed: the settings for the ean-search.org token and the Open EAN key
+- Fixed: the tick and the removal in "All offers" respect the brand, removing an offer only takes its own part of the item
+- Fixed: "urgent" label for later offers, picture and note of offers kept, cart button toggles, groups from suggestions, labels for 14-digit barcodes
 
 ### 0.7.2 (2026-12-05)
 - New: several markets per shop chosen with checkmarks, every offer shows which markets have it

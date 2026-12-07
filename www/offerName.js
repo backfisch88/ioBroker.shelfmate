@@ -339,7 +339,7 @@
      * @param {unknown} [learned] brands of the own products, taken like the known brands
      * @returns {{ name: string, note: string }} name for the list and note with brand and quoted label, the note is empty when nothing is split off
      */
-    function splitOfferName(text, mark, learned) {
+    function splitBase(text, mark, learned) {
         const full = String(text === undefined || text === null ? '' : text)
             .replace(/\s+/g, ' ')
             .trim();
@@ -410,9 +410,112 @@
         return { name, note: [brand, label].filter(Boolean).join(' ') };
     }
 
+    const CAT_INDEX = new WeakMap();
+    const clean = w => w.toLowerCase().replace(/[^a-zäöüß0-9]+/g, '');
+    const wordsOf = t => String(t).split(/\s+/).map(clean).filter(Boolean);
+
+    /**
+     * The catalog of Bring!: an item may be written "Name, variant" ("Hackfleisch, gemischt").
+     *
+     * @param {string[]} list names of the catalog
+     * @returns {{ base: string, variant: string, bw: string[], vw: string[] }[]} entries
+     */
+    function catalogIndex(list) {
+        let ix = CAT_INDEX.get(list);
+        if (!ix) {
+            ix = list
+                .map(full => {
+                    const i = String(full).indexOf(',');
+                    const base = (i < 0 ? String(full) : String(full).slice(0, i)).trim();
+                    const variant =
+                        i < 0
+                            ? ''
+                            : String(full)
+                                  .slice(i + 1)
+                                  .trim();
+                    return { base, variant, bw: wordsOf(base), vw: wordsOf(variant) };
+                })
+                .filter(e => e.bw.length);
+            CAT_INDEX.set(list, ix);
+        }
+        return ix;
+    }
+
+    /**
+     * "Hackfleisch gemischt" with the catalog entry "Hackfleisch, gemischt" (or only "Hackfleisch") gives the name
+     * "Hackfleisch" and the note "gemischt". Whole words only: "Tomatenmark" is not "Tomaten".
+     *
+     * @param {string} name name of the offer
+     * @param {string[]} catalog names of the Bring! catalog
+     * @param {boolean} [rest] allow a rest of the name that goes into the note (default), otherwise only a whole match counts
+     * @returns {{ name: string, note: string } | null} name of the catalog and the rest as note, null without a match
+     */
+    function catalogSplit(name, catalog, rest = true) {
+        if (!Array.isArray(catalog) || !catalog.length) {
+            return null;
+        }
+        const orig = String(name).split(/\s+/).filter(Boolean);
+        const nw = orig.map(clean);
+        // a long name is a description, not an item
+        if (!orig.length || orig.length > 5) {
+            return null;
+        }
+        let best = null;
+        for (const e of catalogIndex(catalog)) {
+            const pos = e.bw.map(w => nw.indexOf(w));
+            if (pos.some(p => p < 0) || (e.bw.join('').length < 4 && nw.length > 1)) {
+                continue;
+            }
+            const vpos = e.vw.length && e.vw.every(w => nw.includes(w)) ? e.vw.map(w => nw.indexOf(w)) : [];
+            // more words win, with the same number the later word (the head of a German noun group)
+            const score = (e.bw.length + vpos.length) * 10 + Math.max(...pos);
+            if (!best || score > best.score) {
+                best = { e, score, used: new Set([...pos, ...vpos]), withVariant: vpos.length > 0 };
+            }
+        }
+        if (!best) {
+            return null;
+        }
+        const left = orig.filter((_w, i) => !best.used.has(i));
+        if (left.length > 3 || (!rest && left.length)) {
+            return null;
+        }
+        return {
+            name: best.e.base,
+            note: [best.withVariant ? best.e.variant : '', left.join(' ')].filter(Boolean).join(' '),
+        };
+    }
+
+    /**
+     * @param {unknown} text name of the offer
+     * @param {unknown} [mark] brand the shop gives for the offer ("marke")
+     * @param {unknown} [learned] brands of the own products
+     * @param {string[]} [catalog] names of the Bring! catalog: the name is taken from it, what is left goes first into the note
+     * @param {{ brand?: boolean, rest?: boolean }} [opts] brand: false keeps brand and label in the name, rest: false takes the catalog only for a whole match
+     * @returns {{ name: string, note: string }} name for the list and note
+     */
+    function splitOfferName(text, mark, learned, catalog, opts) {
+        const o = opts || {};
+        const r =
+            o.brand === false
+                ? {
+                      name: String(text === undefined || text === null ? '' : text)
+                          .replace(/\s+/g, ' ')
+                          .trim(),
+                      note: '',
+                  }
+                : splitBase(text, mark, learned);
+        const c = catalog && catalogSplit(r.name, catalog, o.rest !== false);
+        if (!c || (c.name === r.name && !c.note)) {
+            return r;
+        }
+        return { name: c.name, note: [c.note, r.note].filter(Boolean).join(' · ') };
+    }
+
     if (typeof module === 'object' && module.exports) {
-        module.exports = { splitOfferName };
+        module.exports = { splitOfferName, catalogSplit };
     } else {
         root.splitOfferName = splitOfferName;
+        root.catalogSplit = catalogSplit;
     }
 })(typeof window !== 'undefined' ? window : globalThis);

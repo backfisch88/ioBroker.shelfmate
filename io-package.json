@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "shelfmate",
-        "version": "0.7.2",
+        "version": "0.7.5",
         "news": {
+            "0.7.5": {
+                "en": "New: shopping list mode \"Bring! directly\" (no Bring! adapter needed), items named like the Bring! catalog, script mode with notes and labels, saved offer filters, brand split for REWE offers. Changed: modes \"Bring! adapter\" and \"Bring Spezial\" removed, faster saving. Removed: ean-search.org token and Open EAN key. Fixed: the tick and removal in \"All offers\" respect the brand.",
+                "de": "Neu: Einkaufslisten-Modus „Bring! direkt“ (kein Bring!-Adapter nötig), Artikelnamen wie im Bring!-Katalog, Skript-Modus mit Notizen und Labels, gespeicherte Angebotsfilter, Markenaufteilung bei REWE-Angeboten. Geändert: Modi „Bring!-Adapter“ und „Bring Spezial“ entfernt, schnelleres Speichern. Entfernt: Token für ean-search.org und Open-EAN-Schlüssel. Behoben: Haken und Entfernen in „Alle Angebote“ beachten die Marke.",
+                "ru": "Новое: режим списка покупок «Bring! напрямую» (адаптер Bring! не нужен), названия товаров как в каталоге Bring!, режим скрипта с заметками и метками, сохранённые фильтры предложений, разделение бренда у предложений REWE. Изменено: режимы «Адаптер Bring!» и «Bring Spezial» удалены, быстрее сохранение. Удалено: токен ean-search.org и ключ Open EAN. Исправлено: отметка и удаление в «Все предложения» учитывают бренд.",
+                "pt": "Novo: modo de lista de compras «Bring! direto» (sem o adaptador Bring!), nomes de artigos como no catálogo do Bring!, modo script com notas e etiquetas, filtros de ofertas guardados, separação da marca nas ofertas REWE. Alterado: modos «Adaptador Bring!» e «Bring Spezial» removidos, gravação mais rápida. Removido: token do ean-search.org e chave Open EAN. Corrigido: a marca é considerada no visto e na remoção em «Todas as ofertas».",
+                "nl": "Nieuw: boodschappenlijstmodus „Bring! direct” (geen Bring!-adapter nodig), artikelnamen zoals in de Bring!-catalogus, scriptmodus met notities en labels, opgeslagen aanbiedingsfilters, merkscheiding bij REWE-aanbiedingen. Gewijzigd: modi „Bring!-adapter” en „Bring Spezial” verwijderd, sneller opslaan. Verwijderd: token van ean-search.org en Open EAN-sleutel. Opgelost: vinkje en verwijderen bij „Alle aanbiedingen” houden rekening met het merk.",
+                "fr": "Nouveau : mode de liste de courses « Bring! direct » (sans adaptateur Bring!), noms d'articles comme dans le catalogue Bring!, mode script avec notes et étiquettes, filtres d'offres enregistrés, séparation de la marque pour les offres REWE. Modifié : modes « Adaptateur Bring! » et « Bring Spezial » supprimés, enregistrement plus rapide. Supprimé : jeton ean-search.org et clé Open EAN. Corrigé : la coche et la suppression dans « Toutes les offres » tiennent compte de la marque.",
+                "it": "Novità: modalità lista della spesa «Bring! diretto» (senza adattatore Bring!), nomi degli articoli come nel catalogo Bring!, modalità script con note ed etichette, filtri delle offerte salvati, separazione della marca nelle offerte REWE. Modificato: modalità «Adattatore Bring!» e «Bring Spezial» rimosse, salvataggio più veloce. Rimosso: token di ean-search.org e chiave Open EAN. Corretto: la spunta e la rimozione in «Tutte le offerte» tengono conto della marca.",
+                "es": "Novedad: modo de lista de la compra «Bring! directo» (sin adaptador Bring!), nombres de artículos como en el catálogo de Bring!, modo script con notas y etiquetas, filtros de ofertas guardados, separación de la marca en las ofertas de REWE. Cambiado: modos «Adaptador Bring!» y «Bring Spezial» eliminados, guardado más rápido. Eliminado: token de ean-search.org y clave Open EAN. Corregido: la marca cuenta en la marca de verificación y al quitar en «Todas las ofertas».",
+                "pl": "Nowe: tryb listy zakupów „Bring! bezpośrednio” (bez adaptera Bring!), nazwy artykułów jak w katalogu Bring!, tryb skryptu z notatkami i etykietami, zapisane filtry ofert, rozdzielanie marki w ofertach REWE. Zmieniono: tryby „Adapter Bring!” i „Bring Spezial” usunięte, szybszy zapis. Usunięto: token ean-search.org i klucz Open EAN. Naprawiono: ptaszek i usuwanie w „Wszystkich ofertach” uwzględniają markę.",
+                "uk": "Нове: режим списку покупок «Bring! напряму» (адаптер Bring! не потрібен), назви товарів як у каталозі Bring!, режим скрипта з нотатками та мітками, збережені фільтри пропозицій, розділення бренду у пропозиціях REWE. Змінено: режими «Адаптер Bring!» і «Bring Spezial» видалено, швидше збереження. Видалено: токен ean-search.org і ключ Open EAN. Виправлено: позначка та видалення у «Усі пропозиції» враховують бренд.",
+                "zh-cn": "新增：购物清单模式“Bring! 直连”（无需 Bring! 适配器）、按 Bring! 目录命名商品、脚本模式支持备注和标签、保存优惠筛选、REWE 优惠拆分品牌。更改：移除“Bring! 适配器”和“Bring Spezial”模式，保存更快。移除：ean-search.org 令牌和 Open EAN 密钥。修复：“所有优惠”中的勾选和移除会考虑品牌。"
+            },
             "0.7.2": {
                 "en": "New: choose several markets per shop with checkmarks, every offer shows which markets have it. Fixed: duplicate Kaufland offers. Improved: pauses between requests.",
                 "de": "Neu: mehrere Märkte pro Shop per Haken wählen, jedes Angebot zeigt, in welchen Märkten es gilt. Behoben: doppelte Kaufland-Angebote. Verbessert: Pausen zwischen Anfragen.",
@@ -80,19 +93,6 @@
                 "pl": "Nowości: dowolny tekst zamiast «Haltbar bis» na etykiecie do zamrażarki. Ulepszono: skaner znajduje kod kreskowy w dowolnym miejscu obrazu, także na ciemnym tle; szybsze wyszukiwanie produktów. Naprawiono: baza produktów była często zgłaszana jako niedostępna przy pojedynczych skanach.",
                 "uk": "Нове: довільний текст замість «Haltbar bis» на етикетці для морозилки. Покращено: сканер знаходить штрихкод у будь-якому місці кадру, також на темному тлі; швидший пошук продуктів. Виправлено: база продуктів часто повідомлялась як недоступна під час одиночних сканувань.",
                 "zh-cn": "新增：冷冻标签上可用自由文本代替“Haltbar bis”。改进：扫描器可在画面任意位置找到条码，深色背景上也可以；产品查询更快。修复：单次扫描时产品数据库常被报告为无法访问。"
-            },
-            "0.5.0": {
-                "en": "New: web search for unknown barcodes (dm, Shop Apotheke, vitality-fit, barcode databases, search engines), Open Facts sister databases, category Medikamente with tags from Shop Apotheke, barcode field at the top of new products, group name on the shopping list, data points for the last 24 hours. Fixed: the camera restarts by itself when it hangs after a scan (iPhone).",
-                "de": "Neu: Websuche für unbekannte Barcodes (dm, Shop Apotheke, vitality-fit, Barcode-Datenbanken, Suchmaschinen), Schwesterdatenbanken von Open Facts, Kategorie Medikamente mit Tags von Shop Apotheke, Barcode-Feld oben bei neuen Produkten, Gruppenname auf der Einkaufsliste, Datenpunkte für die letzten 24 Stunden. Behoben: Die Kamera startet sich selbst neu, wenn sie nach einem Scan hängt (iPhone).",
-                "ru": "Новое: поиск в интернете для неизвестных штрихкодов (dm, Shop Apotheke, vitality-fit, базы штрихкодов, поисковые системы), родственные базы Open Facts, категория «Medikamente» с тегами из Shop Apotheke, поле штрихкода вверху у новых продуктов, название группы в списке покупок, пункты данных за последние 24 часа. Исправлено: камера сама перезапускается, если зависает после сканирования (iPhone).",
-                "pt": "Novo: pesquisa na web para códigos de barras desconhecidos (dm, Shop Apotheke, vitality-fit, bases de dados de códigos de barras, motores de busca), bases de dados irmãs do Open Facts, categoria Medikamente com etiquetas da Shop Apotheke, campo do código de barras no topo dos produtos novos, nome do grupo na lista de compras, pontos de dados das últimas 24 horas. Corrigido: a câmara reinicia-se sozinha quando bloqueia após uma leitura (iPhone).",
-                "nl": "Nieuw: zoeken op het web naar onbekende barcodes (dm, Shop Apotheke, vitality-fit, barcodedatabases, zoekmachines), zusterdatabases van Open Facts, categorie Medikamente met tags van Shop Apotheke, barcodeveld bovenaan bij nieuwe producten, groepsnaam op de boodschappenlijst, datapunten voor de laatste 24 uur. Opgelost: de camera start zichzelf opnieuw als hij na een scan vastloopt (iPhone).",
-                "fr": "Nouveau : recherche web pour les codes-barres inconnus (dm, Shop Apotheke, vitality-fit, bases de codes-barres, moteurs de recherche), bases sœurs d'Open Facts, catégorie Medikamente avec tags de Shop Apotheke, champ code-barres en haut des nouveaux produits, nom du groupe dans la liste de courses, points de données des dernières 24 heures. Corrigé : la caméra redémarre toute seule quand elle se bloque après un scan (iPhone).",
-                "it": "Novità: ricerca web per codici a barre sconosciuti (dm, Shop Apotheke, vitality-fit, banche dati di codici a barre, motori di ricerca), banche dati sorelle di Open Facts, categoria Medikamente con tag di Shop Apotheke, campo del codice a barre in alto nei nuovi prodotti, nome del gruppo nella lista della spesa, punti dati delle ultime 24 ore. Corretto: la fotocamera si riavvia da sola se si blocca dopo una scansione (iPhone).",
-                "es": "Novedades: búsqueda web de códigos de barras desconocidos (dm, Shop Apotheke, vitality-fit, bases de datos de códigos de barras, buscadores), bases de datos hermanas de Open Facts, categoría Medikamente con etiquetas de Shop Apotheke, campo de código de barras arriba en los productos nuevos, nombre del grupo en la lista de la compra, puntos de datos de las últimas 24 horas. Corregido: la cámara se reinicia sola si se bloquea tras un escaneo (iPhone).",
-                "pl": "Nowości: wyszukiwanie w sieci nieznanych kodów kreskowych (dm, Shop Apotheke, vitality-fit, bazy kodów kreskowych, wyszukiwarki), siostrzane bazy Open Facts, kategoria Medikamente z tagami ze Shop Apotheke, pole kodu kreskowego na górze nowych produktów, nazwa grupy na liście zakupów, punkty danych z ostatnich 24 godzin. Naprawiono: aparat sam uruchamia się ponownie, gdy zawiesi się po skanowaniu (iPhone).",
-                "uk": "Нове: пошук в інтернеті для невідомих штрихкодів (dm, Shop Apotheke, vitality-fit, бази штрихкодів, пошукові системи), споріднені бази Open Facts, категорія «Medikamente» з тегами зі Shop Apotheke, поле штрихкоду вгорі в нових товарів, назва групи у списку покупок, пункти даних за останні 24 години. Виправлено: камера сама перезапускається, якщо зависає після сканування (iPhone).",
-                "zh-cn": "新增：对未知条码进行网络搜索（dm、Shop Apotheke、vitality-fit、条码数据库、搜索引擎）、Open Facts 姊妹数据库、带有 Shop Apotheke 标签的“Medikamente”类别、新产品顶部的条码输入框、购物清单上的分组名称、最近 24 小时的数据点。修复：相机在扫描后卡住时会自动重新启动（iPhone）。"
             }
         },
         "titleLang": {
@@ -163,8 +163,8 @@
         },
         "messagebox": true
     },
-    "protectedNative": ["accessKey", "eanSearchToken", "openGtinKey", "offersReweCert", "offersReweKey"],
-    "encryptedNative": ["accessKey", "eanSearchToken", "openGtinKey", "offersReweCert", "offersReweKey"],
+    "protectedNative": ["accessKey", "offersReweCert", "offersReweKey", "bringPassword"],
+    "encryptedNative": ["accessKey", "offersReweCert", "offersReweKey", "bringPassword"],
     "native": {
         "port": 8120,
         "bind": "0.0.0.0",
@@ -177,9 +177,17 @@
         "shoppingMode": "off",
         "shoppingAddItemId": "",
         "shoppingContentId": "",
-        "bringListId": "",
+        "bringMail": "",
+        "bringPassword": "",
+        "bringDirectList": "",
+        "bringMerge": true,
+        "listCatalog": true,
+        "listCatalogRest": true,
+        "listCatalogProducts": true,
+        "listSplitBrand": true,
         "removeOnRestock": false,
         "shoppingQuantity": false,
+        "scriptNotes": false,
         "removeOnUncheck": true,
         "shoppingRemoveItemId": "",
         "bestBeforeMode": "off",
@@ -233,9 +241,6 @@
         "offersPreview": false,
         "offersPreviewIds": [],
         "offersBringImages": true,
-        "offersImageDir": "/home/pi/Rewe/bring-images",
-        "eanSearchToken": "",
-        "openGtinKey": "",
         "checkAddMissing": false,
         "checkNotifySkipped": false,
         "ownDbMode": "first",
