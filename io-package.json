@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "shelfmate",
-        "version": "0.7.2",
+        "version": "0.7.3",
         "news": {
+            "0.7.3": {
+                "en": "New: market names in the offer lists, tapping the active tab scrolls to the top. Fixed: labels for 14-digit barcodes.",
+                "de": "Neu: Marktnamen in den Angebotslisten, Tippen auf den aktiven Tab scrollt nach oben. Behoben: Etiketten bei 14-stelligen Barcodes.",
+                "ru": "Новое: названия магазинов в списках предложений, нажатие на активную вкладку прокручивает вверх. Исправлено: этикетки для 14-значных штрихкодов.",
+                "pt": "Novo: nomes das lojas nas listas de ofertas, tocar no separador ativo volta ao topo. Corrigido: etiquetas para códigos de barras de 14 dígitos.",
+                "nl": "Nieuw: winkelnamen in de aanbiedingslijsten, tikken op het actieve tabblad scrolt naar boven. Opgelost: etiketten voor streepjescodes van 14 cijfers.",
+                "fr": "Nouveau : noms des magasins dans les listes d'offres, un appui sur l'onglet actif remonte en haut. Corrigé : étiquettes pour les codes-barres à 14 chiffres.",
+                "it": "Novità: nomi dei negozi negli elenchi delle offerte, toccando la scheda attiva si torna in alto. Corretto: etichette per codici a barre a 14 cifre.",
+                "es": "Nuevo: nombres de las tiendas en las listas de ofertas, tocar la pestaña activa vuelve arriba. Corregido: etiquetas para códigos de barras de 14 dígitos.",
+                "pl": "Nowe: nazwy sklepów na listach ofert, dotknięcie aktywnej karty przewija na górę. Naprawiono: etykiety dla 14-cyfrowych kodów kreskowych.",
+                "uk": "Нове: назви магазинів у списках пропозицій, дотик до активної вкладки прокручує вгору. Виправлено: етикетки для 14-значних штрихкодів.",
+                "zh-cn": "新增：优惠列表中显示商店名称，点击当前标签页滚动到顶部。修复：14 位条形码的标签。"
+            },
             "0.7.2": {
                 "en": "New: choose several markets per shop with checkmarks, every offer shows which markets have it. Fixed: duplicate Kaufland offers. Improved: pauses between requests.",
                 "de": "Neu: mehrere Märkte pro Shop per Haken wählen, jedes Angebot zeigt, in welchen Märkten es gilt. Behoben: doppelte Kaufland-Angebote. Verbessert: Pausen zwischen Anfragen.",
@@ -80,19 +93,6 @@
                 "pl": "Nowości: dowolny tekst zamiast «Haltbar bis» na etykiecie do zamrażarki. Ulepszono: skaner znajduje kod kreskowy w dowolnym miejscu obrazu, także na ciemnym tle; szybsze wyszukiwanie produktów. Naprawiono: baza produktów była często zgłaszana jako niedostępna przy pojedynczych skanach.",
                 "uk": "Нове: довільний текст замість «Haltbar bis» на етикетці для морозилки. Покращено: сканер знаходить штрихкод у будь-якому місці кадру, також на темному тлі; швидший пошук продуктів. Виправлено: база продуктів часто повідомлялась як недоступна під час одиночних сканувань.",
                 "zh-cn": "新增：冷冻标签上可用自由文本代替“Haltbar bis”。改进：扫描器可在画面任意位置找到条码，深色背景上也可以；产品查询更快。修复：单次扫描时产品数据库常被报告为无法访问。"
-            },
-            "0.5.0": {
-                "en": "New: web search for unknown barcodes (dm, Shop Apotheke, vitality-fit, barcode databases, search engines), Open Facts sister databases, category Medikamente with tags from Shop Apotheke, barcode field at the top of new products, group name on the shopping list, data points for the last 24 hours. Fixed: the camera restarts by itself when it hangs after a scan (iPhone).",
-                "de": "Neu: Websuche für unbekannte Barcodes (dm, Shop Apotheke, vitality-fit, Barcode-Datenbanken, Suchmaschinen), Schwesterdatenbanken von Open Facts, Kategorie Medikamente mit Tags von Shop Apotheke, Barcode-Feld oben bei neuen Produkten, Gruppenname auf der Einkaufsliste, Datenpunkte für die letzten 24 Stunden. Behoben: Die Kamera startet sich selbst neu, wenn sie nach einem Scan hängt (iPhone).",
-                "ru": "Новое: поиск в интернете для неизвестных штрихкодов (dm, Shop Apotheke, vitality-fit, базы штрихкодов, поисковые системы), родственные базы Open Facts, категория «Medikamente» с тегами из Shop Apotheke, поле штрихкода вверху у новых продуктов, название группы в списке покупок, пункты данных за последние 24 часа. Исправлено: камера сама перезапускается, если зависает после сканирования (iPhone).",
-                "pt": "Novo: pesquisa na web para códigos de barras desconhecidos (dm, Shop Apotheke, vitality-fit, bases de dados de códigos de barras, motores de busca), bases de dados irmãs do Open Facts, categoria Medikamente com etiquetas da Shop Apotheke, campo do código de barras no topo dos produtos novos, nome do grupo na lista de compras, pontos de dados das últimas 24 horas. Corrigido: a câmara reinicia-se sozinha quando bloqueia após uma leitura (iPhone).",
-                "nl": "Nieuw: zoeken op het web naar onbekende barcodes (dm, Shop Apotheke, vitality-fit, barcodedatabases, zoekmachines), zusterdatabases van Open Facts, categorie Medikamente met tags van Shop Apotheke, barcodeveld bovenaan bij nieuwe producten, groepsnaam op de boodschappenlijst, datapunten voor de laatste 24 uur. Opgelost: de camera start zichzelf opnieuw als hij na een scan vastloopt (iPhone).",
-                "fr": "Nouveau : recherche web pour les codes-barres inconnus (dm, Shop Apotheke, vitality-fit, bases de codes-barres, moteurs de recherche), bases sœurs d'Open Facts, catégorie Medikamente avec tags de Shop Apotheke, champ code-barres en haut des nouveaux produits, nom du groupe dans la liste de courses, points de données des dernières 24 heures. Corrigé : la caméra redémarre toute seule quand elle se bloque après un scan (iPhone).",
-                "it": "Novità: ricerca web per codici a barre sconosciuti (dm, Shop Apotheke, vitality-fit, banche dati di codici a barre, motori di ricerca), banche dati sorelle di Open Facts, categoria Medikamente con tag di Shop Apotheke, campo del codice a barre in alto nei nuovi prodotti, nome del gruppo nella lista della spesa, punti dati delle ultime 24 ore. Corretto: la fotocamera si riavvia da sola se si blocca dopo una scansione (iPhone).",
-                "es": "Novedades: búsqueda web de códigos de barras desconocidos (dm, Shop Apotheke, vitality-fit, bases de datos de códigos de barras, buscadores), bases de datos hermanas de Open Facts, categoría Medikamente con etiquetas de Shop Apotheke, campo de código de barras arriba en los productos nuevos, nombre del grupo en la lista de la compra, puntos de datos de las últimas 24 horas. Corregido: la cámara se reinicia sola si se bloquea tras un escaneo (iPhone).",
-                "pl": "Nowości: wyszukiwanie w sieci nieznanych kodów kreskowych (dm, Shop Apotheke, vitality-fit, bazy kodów kreskowych, wyszukiwarki), siostrzane bazy Open Facts, kategoria Medikamente z tagami ze Shop Apotheke, pole kodu kreskowego na górze nowych produktów, nazwa grupy na liście zakupów, punkty danych z ostatnich 24 godzin. Naprawiono: aparat sam uruchamia się ponownie, gdy zawiesi się po skanowaniu (iPhone).",
-                "uk": "Нове: пошук в інтернеті для невідомих штрихкодів (dm, Shop Apotheke, vitality-fit, бази штрихкодів, пошукові системи), споріднені бази Open Facts, категорія «Medikamente» з тегами зі Shop Apotheke, поле штрихкоду вгорі в нових товарів, назва групи у списку покупок, пункти даних за останні 24 години. Виправлено: камера сама перезапускається, якщо зависає після сканування (iPhone).",
-                "zh-cn": "新增：对未知条码进行网络搜索（dm、Shop Apotheke、vitality-fit、条码数据库、搜索引擎）、Open Facts 姊妹数据库、带有 Shop Apotheke 标签的“Medikamente”类别、新产品顶部的条码输入框、购物清单上的分组名称、最近 24 小时的数据点。修复：相机在扫描后卡住时会自动重新启动（iPhone）。"
             }
         },
         "titleLang": {
