@@ -311,7 +311,11 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 - Changed: the modes "Bring! adapter" and "Bring Spezial" are gone
 - Changed: faster saving and booking, group suggestions ignore size words
 - Removed: the settings for the ean-search.org token and the Open EAN key
+- Changed: food filter in "All offers" tuned with the offers of all shops, in doubt an offer counts as food
 - Fixed: the tick and the removal in "All offers" respect the brand, removing an offer only takes its own part of the item
+- Fixed: an offer linked to a product goes on the list with the Bring name and note of the product, also from "All offers"
+- Fixed: the "urgent" label of a later Thursday offer goes away when the offer starts
+- Fixed: food in seasonal or unclear categories or with misleading words in the name is found by the filter "Lebensmittel"
 - Fixed: "urgent" label for later offers, picture and note of offers kept, cart button toggles, groups from suggestions, labels for 14-digit barcodes
 
 ### 0.7.2 (2026-12-05)

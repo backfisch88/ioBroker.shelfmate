@@ -1353,7 +1353,7 @@ In the "Offers" task list every product has a shopping cart. One tap puts the pr
 `Barilla · REWE 0,88 € bis 21.11.`
 
 - Your own note comes first, then the offers, separated by ` · `. With several stores, the cheaper one is named first ("REWE, Kaufland Angebot ...", with Lidl and EDEKA for example "Lidl, REWE, Kaufland, EDEKA Angebot ...").
-- An offer that starts later is put in front with the weekday: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. A Thursday offer also sets the label "urgent".
+- An offer that starts later is put in front with the weekday: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. A Thursday offer also sets the label "urgent"; for an offer that starts later it goes away on the day the offer starts.
 - The label "discounted" is set while an offer runs.
 - The normal cart in the overview (and the automatic entry at minimum stock) writes the note too when there are offers.
 

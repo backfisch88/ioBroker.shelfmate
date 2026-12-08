@@ -1352,7 +1352,7 @@ In der Aufgabenliste „Angebote“ hat jedes Produkt einen Einkaufswagen. Ein T
 `Barilla · REWE 0,88 € bis 21.11.`
 
 - Die eigene Notiz steht zuerst, danach die Angebote, getrennt durch ` · `. Bei mehreren Märkten steht vorne, welcher günstiger ist („REWE, Kaufland Angebot …“, mit Lidl und EDEKA zum Beispiel „Lidl, REWE, Kaufland, EDEKA Angebot …“).
-- Ein Angebot, das später beginnt, steht davor mit Wochentag: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. Ein Donnerstagsangebot setzt zusätzlich das Etikett „dringend“.
+- Ein Angebot, das später beginnt, steht davor mit Wochentag: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. Ein Donnerstagsangebot setzt zusätzlich das Etikett „dringend“; bei einem späteren Angebot verschwindet es am Tag, an dem das Angebot beginnt.
 - Das Etikett „Rabatt“ wird gesetzt, solange ein Angebot läuft.
 - Auch der normale Einkaufswagen in der Übersicht (und der automatische Eintrag bei Mindestbestand) schreibt die Notiz, wenn es Angebote gibt.
 

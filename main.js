@@ -1151,7 +1151,7 @@ class Shelfmate extends utils.Adapter {
         if (picture) {
             offer.image = picture;
         }
-        const { name, personal } = this.offerListParts(offer);
+        const { name, personal } = this.offerListParts(offer, cmd && cmd.productId);
         const d = new Date();
         const p = n => String(n).padStart(2, '0');
         const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
@@ -1177,9 +1177,15 @@ class Shelfmate extends utils.Adapter {
 
     /**
      * @param {{ product: string, brand?: string }} offer offer of the list of all offers
+     * @param {string} [productId] product the offer is linked to
      * @returns {{ name: string, personal: string[] }} the name of the item and the note it gets ("K-PURLAND Hähnchen »Pollo Fino«": the name goes on the list, brand and label into the note)
      */
-    offerListParts(offer) {
+    offerListParts(offer, productId) {
+        // an offer that is linked to a product goes on the list like the product: with its Bring name and note
+        const linked = productId ? this.inv.data.products[clean(productId, 100)] : null;
+        if (linked) {
+            return { name: this.inv.listNameOf(linked), personal: this.inv.bringNotesOf(linked) };
+        }
         const split = splitOfferName(
             offer.product,
             offer.brand,
@@ -1211,7 +1217,7 @@ class Shelfmate extends utils.Adapter {
             return { id, ok: false, error: 'Offer not found' };
         }
         delete offer.pic;
-        const { name, personal } = this.offerListParts(offer);
+        const { name, personal } = this.offerListParts(offer, cmd && cmd.productId);
         try {
             if (this.offerBring && (await this.offerBring.supported())) {
                 const d = new Date();
