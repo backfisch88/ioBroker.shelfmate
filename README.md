@@ -301,6 +301,9 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
+### **WORK IN PROGRESS**
+- Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
+
 ### 0.7.5 (2026-12-07)
 - New: shopping list mode "Bring! directly" (Bring! login, no Bring! adapter needed, list from a drop-down; notes, labels, pictures and quantities can be switched)
 - New: items named like the Bring! catalog, in all modes, with settings

@@ -1982,7 +1982,7 @@ class Shelfmate extends utils.Adapter {
         let lastError = '';
         for (const t of tries) {
             try {
-                const bring = new BringDirect({ ...t, list: '', log: () => {} });
+                const bring = new BringDirect({ ...t, list: '', log: () => {}, sleep: ms => this.delay(ms) });
                 return (await bring.lists())
                     .filter(l => l && l.name)
                     .map(l => ({ label: String(l.name), value: String(l.name) }));
