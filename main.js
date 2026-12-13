@@ -11,6 +11,7 @@ const { Shopping } = require('./lib/shopping');
 const { BringDirect } = require('./lib/bringDirect');
 const { loadCatalog } = require('./lib/bringCatalog');
 const { Offers, offerForList } = require('./lib/offers');
+const { regroup } = require('./lib/offerBrowse');
 const { prepareBytes } = require('./lib/offerImage');
 const { OfferFetcher } = require('./lib/offerFetch');
 const { OfferBring } = require('./lib/offerBring');
@@ -39,7 +40,7 @@ const { lookupOrder, SOURCES } = require('./lib/lookupOrder');
 const { findStores } = require('./lib/storeFinder');
 const { migrateMarkets, flattenMarkets, FIELD_OF } = require('./lib/shopMarkets');
 const codes = require('./www/scanCodes');
-const { splitOfferName } = require('./www/offerName');
+const { splitOfferName, catalogGroup } = require('./www/offerName');
 const { webLookup, nameImages, pharmacyLookup } = require('./lib/webLookup');
 const { InputReader, listDevices } = require('./lib/inputDevice');
 
@@ -548,6 +549,7 @@ class Shelfmate extends utils.Adapter {
                 // the search field is there when the offers are read (built-in shops or saved offers) or the rules are written
                 offerSearch: !!this.offers && (this.offers.targets.length > 0 || this.offers.previewSources.length > 0),
                 offerPreview: !!this.offers && this.offers.previewSources.length > 0,
+                offerShops: this.offers ? [...new Set(this.offers.previewSources.map(s => s.label))] : [],
                 ownDbMode: this.ownDb ? this.ownDb.mode : 'off',
                 lookupOrder: lookupOrder(this.config.lookupOrder),
             },
@@ -840,7 +842,14 @@ class Shelfmate extends utils.Adapter {
                 return { id, ok: false, error: 'Saved offers are switched off' };
             }
             return this.offers.list(this.inv.data.products).then(
-                r => ({ id, ok: true, ...r }),
+                r => ({
+                    id,
+                    ok: true,
+                    // second look: a word of the name that stands alone in the Bring! catalog ("Feine Butter") tells the group
+                    ...(this.config.listCatalog !== false && this.catalogNames && this.catalogNames.length
+                        ? regroup(r, name => catalogGroup(name, this.catalogNames))
+                        : r),
+                }),
                 e => ({ id, ok: false, error: e.message }),
             );
         }
@@ -1191,7 +1200,11 @@ class Shelfmate extends utils.Adapter {
             offer.brand,
             [...Object.values(this.inv.data.products).map(p => p.brand), ...(this.offers ? this.offers.brands() : [])],
             this.config.listCatalog !== false ? this.catalogNames : null,
-            { brand: this.config.listSplitBrand !== false, rest: this.config.listCatalogRest !== false },
+            {
+                brand: this.config.listSplitBrand !== false,
+                rest: this.config.listCatalogRest !== false,
+                group: offer.group,
+            },
         );
         const oneLine = t =>
             String(t)

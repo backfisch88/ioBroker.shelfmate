@@ -27,6 +27,9 @@ Noch kein Angebot gefunden|No offer found yet|Предложений пока н
 mit Card|with Card|с картой|com cartão|met kaart|avec carte|con carta|con tarjeta|z kartą|з карткою|持卡
 nur mit Card|Card only|только с картой|só com cartão|alleen met kaart|uniquement avec carte|solo con carta|solo con tarjeta|tylko z kartą|лише з карткою|仅限持卡
 davon {1} beendet|{1} of them ended|из них закончились: {1}|{1} já terminaram|waarvan {1} afgelopen|dont {1} terminées|di cui {1} terminate|{1} ya terminadas|w tym {1} zakończonych|з них {1} завершені|其中 {1} 个已结束
+Märkte (optional)|Stores (optional)|Магазины (необязательно)|Lojas (opcional)|Winkels (optioneel)|Magasins (facultatif)|Negozi (facoltativo)|Tiendas (opcional)|Sklepy (opcjonalnie)|Магазини (необов'язково)|商店（可选）
+Kategorie in ShelfMate (optional)|Category in ShelfMate (optional)|Категория в ShelfMate (необязательно)|Categoria no ShelfMate (opcional)|Categorie in ShelfMate (optioneel)|Catégorie dans ShelfMate (facultatif)|Categoria in ShelfMate (facoltativo)|Categoría en ShelfMate (opcional)|Kategoria w ShelfMate (opcjonalnie)|Категорія в ShelfMate (необов'язково)|ShelfMate 中的类别（可选）
+Markt|Store|Магазин|Loja|Winkel|Magasin|Negozio|Tienda|Sklep|Магазин|商店
 #EN
 Regex format: regex:/expression/i|Regex-Format: regex:/Ausdruck/i|Формат regex: regex:/выражение/i|Formato regex: regex:/expressão/i|Regex-formaat: regex:/expressie/i|Format regex : regex:/expression/i|Formato regex: regex:/espressione/i|Formato regex: regex:/expresión/i|Format regex: regex:/wyrażenie/i|Формат regex: regex:/вираз/i|正则格式：regex:/表达式/i
 Regex must have 1 to 500 characters|Regex muss 1 bis 500 Zeichen haben|Regex должна содержать от 1 до 500 символов|A regex deve ter de 1 a 500 caracteres|Regex moet 1 tot 500 tekens hebben|La regex doit contenir de 1 à 500 caractères|La regex deve avere da 1 a 500 caratteri|La regex debe tener de 1 a 500 caracteres|Regex musi mieć od 1 do 500 znaków|Regex має містити від 1 до 500 символів|正则表达式必须为 1 到 500 个字符
