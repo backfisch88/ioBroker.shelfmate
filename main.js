@@ -1359,6 +1359,9 @@ class Shelfmate extends utils.Adapter {
                 if (e.excluded && e.excluded.length) {
                     sm.x = e.excluded;
                 }
+                if (!explicitEntry(e) && e.shops && e.shops.length) {
+                    sm.s = e.shops.map(x => String(x).toLowerCase());
+                }
                 return { ...it, sm };
             }
             return it;
