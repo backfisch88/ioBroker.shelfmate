@@ -1145,7 +1145,7 @@ class Shelfmate extends utils.Adapter {
     /**
      * The app puts an offer on the list: the name of the offer, shop and price in the note, marked as an offer.
      *
-     * @param {{ id?: string, offer?: object }} cmd command
+     * @param {{ id?: string, offer?: object, shops?: string[] }} cmd command, shops: the markets chosen in the app
      * @returns {Promise<{ ok: boolean, name?: string, offers?: boolean, error?: string }>} result
      */
     async listOffer(cmd) {
@@ -1166,7 +1166,14 @@ class Shelfmate extends utils.Adapter {
         const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
         try {
             if (this.offerBring && (await this.offerBring.supported())) {
-                const r = await this.offerBring.put({ name, personal, offers: [offer], today: day, listed: true });
+                const r = await this.offerBring.put({
+                    name,
+                    personal,
+                    offers: [offer],
+                    today: day,
+                    listed: true,
+                    shops: cleanShops(cmd && cmd.shops),
+                });
                 return r.ok ? { id, ok: true, name, offers: true } : { id, ok: false, error: r.error };
             }
             if (this.shopping.mode === 'script') {
