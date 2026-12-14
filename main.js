@@ -14,7 +14,7 @@ const { Offers, offerForList } = require('./lib/offers');
 const { regroup } = require('./lib/offerBrowse');
 const { prepareBytes } = require('./lib/offerImage');
 const { OfferFetcher } = require('./lib/offerFetch');
-const { OfferBring } = require('./lib/offerBring');
+const { OfferBring, byShops, cleanShops } = require('./lib/offerBring');
 const { SectionCache } = require('./lib/snapshotCache');
 const { norm: offerNorm, offerParts, composeNote } = require('./lib/offerNote');
 const { parseItems, checkItems } = require('./lib/pantryCheck');
@@ -1086,7 +1086,7 @@ class Shelfmate extends utils.Adapter {
     /**
      * The app puts a product on the list: name of the group or the Bring name, its notes and its offers.
      *
-     * @param {{ productId?: string }} cmd command
+     * @param {{ productId?: string, shops?: string[] }} cmd command, shops: the markets chosen in the app
      * @returns {Promise<{ ok: boolean, name?: string, offers?: boolean, error?: string }>} result
      */
     async listProduct(cmd) {
@@ -1098,7 +1098,7 @@ class Shelfmate extends utils.Adapter {
         const name = this.inv.listNameOf(p);
         const notes = this.inv.bringNotesOf(p);
         try {
-            const r = await this.putWithOffers(name, notes);
+            const r = await this.putWithOffers(name, notes, cmd && cmd.shops);
             if (r) {
                 return { id, ...r, name };
             }
@@ -1265,15 +1265,20 @@ class Shelfmate extends utils.Adapter {
      *
      * @param {string} name list name
      * @param {string[]} notes notes of the product that was tapped
+     * @param {unknown} [shops] the markets the user chose in the app, none = all: only their offers go on the list
      * @returns {Promise<{ ok: boolean, offers?: boolean, error?: string } | null>} result, null when the normal way is to be used
      */
-    async putWithOffers(name, notes) {
+    async putWithOffers(name, notes, shops) {
         const script = this.shopping && this.shopping.mode === 'script' && this.offers;
         if (!script && (!this.offerBring || !(await this.offerBring.supported()))) {
             return null;
         }
         const snap = this.offers.snapshot(this.inv.data.products);
         const d = snap && this.describeList(snap)(name);
+        const chosen = cleanShops(shops);
+        if (d) {
+            d.offers = byShops(d.offers, chosen);
+        }
         if (!d || !d.offers.length) {
             return null;
         }
@@ -1287,6 +1292,7 @@ class Shelfmate extends utils.Adapter {
             personal: [...notes, ...d.personal],
             offers: d.offers,
             today: snap.today,
+            shops: chosen,
         });
         return r.ok ? { ok: true, offers: true } : { ok: false, error: r.error };
     }

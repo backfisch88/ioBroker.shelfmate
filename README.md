@@ -302,6 +302,7 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 
 ## Changelog
 ### **WORK IN PROGRESS**
+- Changed: a product put on the shopping list only gets the offers of the stores chosen in the store filter (none chosen = all); the daily update keeps to them
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
 - New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
 - Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top
