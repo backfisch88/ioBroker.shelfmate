@@ -14,7 +14,7 @@ const { Offers, offerForList } = require('./lib/offers');
 const { regroup } = require('./lib/offerBrowse');
 const { prepareBytes } = require('./lib/offerImage');
 const { OfferFetcher } = require('./lib/offerFetch');
-const { OfferBring, byShops, cleanShops, shortKey } = require('./lib/offerBring');
+const { OfferBring, byShops, cleanShops, shortKey, explicitEntry } = require('./lib/offerBring');
 const { SectionCache } = require('./lib/snapshotCache');
 const { norm: offerNorm, offerParts, composeNote } = require('./lib/offerNote');
 const { parseItems, checkItems } = require('./lib/pantryCheck');
@@ -1309,9 +1309,17 @@ class Shelfmate extends utils.Adapter {
                 const snap = this.offers ? this.offers.snapshot(this.inv.data.products) : null;
                 const entry = this.offerBring.o.ledger[offerNorm(name)];
                 const found = snap && this.describeList(snap)(name, entry && entry.products);
+                // the notes of a product that is on the item for its own stay when one of its offers goes
+                const own = Boolean(
+                    entry &&
+                    entry.products &&
+                    cmd &&
+                    cmd.productId &&
+                    entry.products.includes(clean(cmd.productId, 100)),
+                );
                 const r = await this.offerBring.takeOffer({
                     name,
-                    personal,
+                    personal: own ? [] : personal,
                     offer,
                     base: found ? found.offers : [],
                     today: day,
@@ -1345,9 +1353,9 @@ class Shelfmate extends utils.Adapter {
         }
         return items.map(it => {
             const e = it && typeof it.name === 'string' ? ledger[offerNorm(it.name)] : null;
-            if (e && ((e.products && e.products.length) || e.only)) {
+            if (e && ((e.products && e.products.length) || explicitEntry(e))) {
                 const o = (e.listed || []).map(shortKey);
-                const sm = e.only ? { o } : { p: e.products, ...(o.length ? { o } : {}) };
+                const sm = explicitEntry(e) ? { o } : { p: e.products, ...(o.length ? { o } : {}) };
                 if (e.excluded && e.excluded.length) {
                     sm.x = e.excluded;
                 }
