@@ -1321,7 +1321,7 @@ class Shelfmate extends utils.Adapter {
                     name,
                     personal: own ? [] : personal,
                     offer,
-                    base: found ? found.offers : [],
+                    base: found ? byShops(found.offers, entry && entry.shops) : [],
                     today: day,
                 });
                 if (!r.ok) {
