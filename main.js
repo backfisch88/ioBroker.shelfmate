@@ -14,7 +14,7 @@ const { Offers, offerForList } = require('./lib/offers');
 const { regroup } = require('./lib/offerBrowse');
 const { prepareBytes } = require('./lib/offerImage');
 const { OfferFetcher } = require('./lib/offerFetch');
-const { OfferBring, byShops, cleanShops } = require('./lib/offerBring');
+const { OfferBring, byShops, cleanShops, shortKey } = require('./lib/offerBring');
 const { SectionCache } = require('./lib/snapshotCache');
 const { norm: offerNorm, offerParts, composeNote } = require('./lib/offerNote');
 const { parseItems, checkItems } = require('./lib/pantryCheck');
@@ -1176,6 +1176,7 @@ class Shelfmate extends utils.Adapter {
                     offers: [offer],
                     today: day,
                     listed: true,
+                    base: this.itemOffers(name),
                 });
                 return r.ok ? { id, ok: true, name, offers: true } : { id, ok: false, error: r.error };
             }
@@ -1225,6 +1226,20 @@ class Shelfmate extends utils.Adapter {
             name: oneLine(split.name).slice(0, 80),
             personal: split.note ? [oneLine(split.note).slice(0, 60)] : [],
         };
+    }
+
+    /**
+     * @param {string} name name of an item on the list
+     * @returns {object[]} the offers of the products that were put on this item (none when it was made of single offers)
+     */
+    itemOffers(name) {
+        const entry = this.offerBring && this.offerBring.o.ledger[offerNorm(name)];
+        if (!entry || !entry.products || !entry.products.length || !this.offers) {
+            return [];
+        }
+        const snap = this.offers.snapshot(this.inv.data.products);
+        const found = snap && this.describeList(snap)(name, entry.products);
+        return found ? byShops(found.offers, entry.shops) : [];
     }
 
     /**
@@ -1292,7 +1307,8 @@ class Shelfmate extends utils.Adapter {
                 const p = n => String(n).padStart(2, '0');
                 const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
                 const snap = this.offers ? this.offers.snapshot(this.inv.data.products) : null;
-                const found = snap && this.describeList(snap)(name);
+                const entry = this.offerBring.o.ledger[offerNorm(name)];
+                const found = snap && this.describeList(snap)(name, entry && entry.products);
                 const r = await this.offerBring.takeOffer({
                     name,
                     personal,
@@ -1329,14 +1345,13 @@ class Shelfmate extends utils.Adapter {
         }
         return items.map(it => {
             const e = it && typeof it.name === 'string' ? ledger[offerNorm(it.name)] : null;
-            if (e && e.products && e.products.length) {
-                return { ...it, sm: { p: e.products } };
-            }
-            if (e && e.only) {
-                const o = (e.listed || []).map(
-                    x => `${String(x.store || '').toLowerCase()}|${x.price ?? ''}|${x.until || ''}`,
-                );
-                return { ...it, sm: { o } };
+            if (e && ((e.products && e.products.length) || e.only)) {
+                const o = (e.listed || []).map(shortKey);
+                const sm = e.only ? { o } : { p: e.products, ...(o.length ? { o } : {}) };
+                if (e.excluded && e.excluded.length) {
+                    sm.x = e.excluded;
+                }
+                return { ...it, sm };
             }
             return it;
         });

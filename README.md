@@ -307,6 +307,7 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 - Changed: a product put on the list only gets its own offers and notes, not those of other products with the same list name ("Hackfleisch")
 - Fixed: the tick of a product and of an offer only shows for what was really put on the shopping list, not for other products with the same list name
 - Fixed: taking a product from the shopping list only takes its own part when other products were put on the same item ("Hackfleisch" with "Rind" and "Halb und Halb")
+- Fixed: taking one offer from an item that is on the list for its product only takes that offer, the update does not bring it back; choosing an offer for such an item adds it
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
 - New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
 - Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top
