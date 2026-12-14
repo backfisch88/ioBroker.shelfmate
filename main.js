@@ -218,7 +218,7 @@ class Shelfmate extends utils.Adapter {
             await this.subscribeForeignStatesAsync(id);
         }
         // mode "Bring! directly": the list is read from Bring! and the app is told when it changes
-        this.shopping.start(items => this.web?.broadcast('bring', items));
+        this.shopping.start(items => this.web?.broadcast('bring', this.markBring(items)));
         // offer scripts: reading their saved offers and writing the searches, each only when switched on
         this.fetcher = new OfferFetcher(this, () => this.offersChanged());
         await this.fetcher.createObjects();
@@ -520,7 +520,7 @@ class Shelfmate extends utils.Adapter {
         await this.ownDb?.refresh();
         let bring = [];
         try {
-            bring = this.shopping ? await this.shopping.content() : [];
+            bring = this.shopping ? this.markBring(await this.shopping.content()) : [];
         } catch (e) {
             this.log.debug(`Shopping list unavailable: ${e.message}`);
         }
@@ -1267,6 +1267,33 @@ class Shelfmate extends utils.Adapter {
     }
 
     /**
+     * Tells the app what ShelfMate put on an item: the products (sm.p) or the offers chosen one by one (sm.o, "shop|price|until"),
+     * so a product with the same list name does not look as if it was on the list too.
+     *
+     * @param {object[]} items the items of the list
+     * @returns {object[]} the items, those that ShelfMate put on the list with "sm"
+     */
+    markBring(items) {
+        const ledger = this.offerBring && this.offerBring.o && this.offerBring.o.ledger;
+        if (!ledger || !Array.isArray(items)) {
+            return items;
+        }
+        return items.map(it => {
+            const e = it && typeof it.name === 'string' ? ledger[offerNorm(it.name)] : null;
+            if (e && e.products && e.products.length) {
+                return { ...it, sm: { p: e.products } };
+            }
+            if (e && e.only) {
+                const o = (e.listed || []).map(
+                    x => `${String(x.store || '').toLowerCase()}|${x.price ?? ''}|${x.until || ''}`,
+                );
+                return { ...it, sm: { o } };
+            }
+            return it;
+        });
+    }
+
+    /**
      * Writes an item with the offers of its products when it has offers and the Bring! adapter can take them.
      *
      * @param {string} name list name
@@ -1612,7 +1639,7 @@ class Shelfmate extends utils.Adapter {
         }
         if (this.shopping && id === this.shopping.contentId && state.ack) {
             try {
-                this.web?.broadcast('bring', await this.shopping.content());
+                this.web?.broadcast('bring', this.markBring(await this.shopping.content()));
             } catch (e) {
                 this.log.debug(`Shopping list update failed: ${e.message}`);
             }
