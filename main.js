@@ -1098,7 +1098,7 @@ class Shelfmate extends utils.Adapter {
         const name = this.inv.listNameOf(p);
         const notes = this.inv.bringNotesOf(p);
         try {
-            const r = await this.putWithOffers(name, notes, cmd && cmd.shops);
+            const r = await this.putWithOffers(name, notes, cmd && cmd.shops, p.id);
             if (r) {
                 return { id, ...r, name };
             }
@@ -1272,15 +1272,16 @@ class Shelfmate extends utils.Adapter {
      * @param {string} name list name
      * @param {string[]} notes notes of the product that was tapped
      * @param {unknown} [shops] the markets the user chose in the app, none = all: only their offers go on the list
+     * @param {string} [productId] the product that was tapped: only its offers and notes go on the list, not those of other products with the same list name
      * @returns {Promise<{ ok: boolean, offers?: boolean, error?: string } | null>} result, null when the normal way is to be used
      */
-    async putWithOffers(name, notes, shops) {
+    async putWithOffers(name, notes, shops, productId) {
         const script = this.shopping && this.shopping.mode === 'script' && this.offers;
         if (!script && (!this.offerBring || !(await this.offerBring.supported()))) {
             return null;
         }
         const snap = this.offers.snapshot(this.inv.data.products);
-        const d = snap && this.describeList(snap)(name);
+        const d = snap && this.describeList(snap)(name, productId ? [productId] : undefined);
         const chosen = cleanShops(shops);
         if (d) {
             d.offers = byShops(d.offers, chosen);
@@ -1299,18 +1300,22 @@ class Shelfmate extends utils.Adapter {
             offers: d.offers,
             today: snap.today,
             shops: chosen,
+            products: productId ? [productId] : [],
         });
         return r.ok ? { ok: true, offers: true } : { ok: false, error: r.error };
     }
 
     /**
      * @param {{ byProduct: Record<string, { offers: object[] }> }} snap offers by product
-     * @returns {(name: string) => { personal: string[], offers: object[] } | null} the offers and notes of the products of a list item
+     * @returns {(name: string, ids?: string[]) => { personal: string[], offers: object[] } | null} the offers and notes of the products of a list item, of the products with these ids only when given
      */
     describeList(snap) {
-        return name => {
+        return (name, ids) => {
             const key = offerNorm(name);
-            const mine = Object.values(this.inv.data.products).filter(p => offerNorm(this.inv.listNameOf(p)) === key);
+            const only = Array.isArray(ids) && ids.length ? new Set(ids) : null;
+            const mine = Object.values(this.inv.data.products).filter(p =>
+                only ? only.has(p.id) : offerNorm(this.inv.listNameOf(p)) === key,
+            );
             const withOffers = mine.filter(p => snap.byProduct[p.id] && snap.byProduct[p.id].offers.length);
             return {
                 personal: withOffers.flatMap(p => this.inv.bringNotesOf(p)),

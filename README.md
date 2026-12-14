@@ -304,6 +304,7 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 ### **WORK IN PROGRESS**
 - Changed: a product put on the shopping list only gets the offers of the stores chosen in the store filter (none chosen = all); the daily update keeps to them
 - Changed: an offer put on the list from the list of all offers goes on exactly as that offer, the daily update adds no other offers or notes
+- Changed: a product put on the list only gets its own offers and notes, not those of other products with the same list name ("Hackfleisch")
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
 - New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
 - Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top
