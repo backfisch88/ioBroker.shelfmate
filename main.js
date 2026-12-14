@@ -1145,7 +1145,7 @@ class Shelfmate extends utils.Adapter {
     /**
      * The app puts an offer on the list: the name of the offer, shop and price in the note, marked as an offer.
      *
-     * @param {{ id?: string, offer?: object, shops?: string[] }} cmd command, shops: the markets chosen in the app
+     * @param {{ id?: string, offer?: object }} cmd command
      * @returns {Promise<{ ok: boolean, name?: string, offers?: boolean, error?: string }>} result
      */
     async listOffer(cmd) {
@@ -1172,7 +1172,6 @@ class Shelfmate extends utils.Adapter {
                     offers: [offer],
                     today: day,
                     listed: true,
-                    shops: cleanShops(cmd && cmd.shops),
                 });
                 return r.ok ? { id, ok: true, name, offers: true } : { id, ok: false, error: r.error };
             }
