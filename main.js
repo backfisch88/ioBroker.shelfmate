@@ -878,6 +878,10 @@ class Shelfmate extends utils.Adapter {
             // takes an offer of the list "All offers" from the shopping list, other parts of the item stay
             return this.unlistOffer(cmd);
         }
+        if (cmd && cmd.action === 'unlistProduct') {
+            // takes a product from the shopping list; other products on the same item stay on it
+            return this.unlistProduct(cmd);
+        }
         if (cmd && cmd.action === 'listProduct') {
             // puts a product on the shopping list with name, note and offers; the stock does not change
             return this.listProduct(cmd);
@@ -1221,6 +1225,51 @@ class Shelfmate extends utils.Adapter {
             name: oneLine(split.name).slice(0, 80),
             personal: split.note ? [oneLine(split.note).slice(0, 60)] : [],
         };
+    }
+
+    /**
+     * The app takes a product from the shopping list. When other products were put on the same item, only the part of this product goes.
+     *
+     * @param {{ id?: string, productId?: string }} cmd command
+     * @returns {Promise<{ ok: boolean, partial: boolean, error?: string }>} partial: only a part of the item was taken, otherwise the app takes the whole item as before
+     */
+    async unlistProduct(cmd) {
+        const id = clean(cmd && cmd.id, 100);
+        const p = this.inv.data.products[clean(cmd && cmd.productId, 100)];
+        if (!p || !this.offerBring || !this.offers) {
+            return { id, ok: true, partial: false };
+        }
+        try {
+            if (!(await this.offerBring.supported())) {
+                return { id, ok: true, partial: false };
+            }
+            const name = this.inv.listNameOf(p);
+            const entry = this.offerBring.o.ledger[offerNorm(name)];
+            const rest = ((entry && entry.products) || []).filter(x => x !== p.id && this.inv.data.products[x]);
+            if (!entry || !(entry.products || []).includes(p.id) || !rest.length) {
+                return { id, ok: true, partial: false };
+            }
+            const snap = this.offers.snapshot(this.inv.data.products);
+            const found = (snap && this.describeList(snap)(name, rest)) || { personal: [], offers: [] };
+            const personal = rest.flatMap(x => this.inv.bringNotesOf(this.inv.data.products[x]));
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const r = await this.offerBring.takeProduct({
+                name,
+                productId: p.id,
+                personal,
+                removedNotes: this.inv.bringNotesOf(p).filter(n => !personal.includes(n)),
+                base: byShops(found.offers, entry.shops),
+                today: snap ? snap.today : `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+            });
+            if (!r.ok) {
+                return { id, ok: false, partial: false, error: r.error };
+            }
+            return { id, ok: true, partial: r.action === 'part' };
+        } catch (e) {
+            this.log.warn(`Shopping list: ${e.message}`);
+            return { id, ok: false, partial: false, error: e.message };
+        }
     }
 
     /**
