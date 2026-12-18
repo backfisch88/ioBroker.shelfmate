@@ -301,7 +301,7 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.7.6 (2026-12-18)
 - Changed: a product put on the shopping list only gets the offers of the stores chosen in the store filter (none chosen = all); the daily update keeps to them
 - Changed: an offer put on the list from the list of all offers goes on exactly as that offer, the daily update adds no other offers or notes
 - Changed: a product put on the list only gets its own offers and notes, not those of other products with the same list name ("Hackfleisch")
