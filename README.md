@@ -312,7 +312,7 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 - Fixed: offer ticks follow the markets the product was put on the list with
 - Fixed: taking one offer off an item that was put on the list with chosen markets no longer brings the other markets' offers back
 - Changed: products with a best-before date soon are sorted by that date (expired first, then today, then soon)
-- Changed: the date bar and the "set date" button of the bulk best-before panel stay on screen while scrolling (glass bar)
+- Changed: the date bar and the "set date" button of the bulk best-before panel stay on screen while scrolling (card look at rest, glass once it sticks)
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
 - New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
 - Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top
