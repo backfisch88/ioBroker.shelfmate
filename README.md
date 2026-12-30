@@ -301,6 +301,10 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
+### **WORK IN PROGRESS**
+- Fixed: frozen food that a shop also files under baking or baguettes (ALDI "TK Pizza & Baguettes", "TK Desserts & Backwaren") stays in frozen food and no longer goes on the Bring! list as "Brot"; pizza stays frozen pizza by its name
+- Fixed: more offers in the wrong group: toaster, crackers with lye, canned stews and dry meals, "Schweinefilet" (was a drink), protein yoghurt and pudding, ALDI kitchenware; ~60 foods of the group "Sonstiges" (cheese, fruit, rice, meat and others) now have a group
+
 ### 0.7.6 (2026-12-18)
 - Changed: a product put on the shopping list only gets the offers of the stores chosen in the store filter (none chosen = all); the daily update keeps to them
 - Changed: an offer put on the list from the list of all offers goes on exactly as that offer, the daily update adds no other offers or notes
