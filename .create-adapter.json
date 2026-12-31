@@ -39,7 +39,7 @@
     "dependabot": "no",
     "releaseScript": "no",
     "creatorVersion": "3.1.5",
-    "replay": "/home/claude/work/gen/answers.json",
+    "replay": "./answers.json",
     "nodeVersion": "20",
     "eslintConfig": "official",
     "devServer": "local"
