@@ -309,5 +309,5 @@ Die mitgelieferte Schrift Inter (`www/fonts/`) steht unter der SIL Open Font Lic
 
 MIT-Lizenz
 
-Copyright (c) 2026 Henrik Schoenhofen  
+Copyright (c) 2026-2027 Henrik Schoenhofen  
 [LICENSE](LICENSE)
